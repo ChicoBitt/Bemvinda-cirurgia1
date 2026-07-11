@@ -1,0 +1,2979 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="theme-color" content="#5E5035">
+<meta name="description" content="Bem-vinda à sua Cirurgia — Acompanhamento pós-operatório personalizado">
+<title>Bem-vinda à sua Cirurgia</title>
+<link rel="manifest" href="data:application/json;base64,eyJuYW1lIjoiQmVtLXZpbmRhIMOgIHN1YSBDaXJ1cmdpYSIsInNob3J0X25hbWUiOiJCZW0tdmluZGEiLCJzdGFydF91cmwiOiIuIiwiZGlzcGxheSI6InN0YW5kYWxvbmUiLCJiYWNrZ3JvdW5kX2NvbG9yIjoiI0Y3RjdFRiIsInRoZW1lX2NvbG9yIjoiIzVFNTAzNSJ9">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  body { margin: 0; padding: 0; font-family: 'Inter', sans-serif; background: #F7F7EF; -webkit-font-smoothing: antialiased; }
+  input[type="range"] { -webkit-appearance: none; height: 6px; border-radius: 3px; background: #D8D8B0; outline: none; }
+  input[type="range"]::-webkit-slider-thumb { -webkit-appearance: none; width: 22px; height: 22px; border-radius: 50%; background: currentColor; cursor: pointer; border: 2px solid white; box-shadow: 0 1px 4px rgba(0,0,0,0.2); }
+  input[type="number"]::-webkit-inner-spin-button { opacity: 0.3; }
+  #root { max-width: 480px; margin: 0 auto; }
+</style>
+<script crossorigin src="https://cdnjs.cloudflare.com/ajax/libs/react/18.2.0/umd/react.production.min.js"></script>
+<script crossorigin src="https://cdnjs.cloudflare.com/ajax/libs/react-dom/18.2.0/umd/react-dom.production.min.js"></script>
+</head>
+<body>
+<div id="root"></div>
+<script>
+const {
+  useState,
+  useEffect
+} = React;
+const C = {
+  deepOlive: "#5E5035",
+  richOlive: "#6F6039",
+  brandGold: "#94854A",
+  warmGold: "#A09652",
+  softGold: "#AFA960",
+  mutedGold: "#C2C082",
+  sageCream: "#D8D8B0",
+  parchment: "#EAEBD6",
+  ivory: "#F7F7EF",
+  white: "#FAFAF5",
+  danger: "#C0392B",
+  dangerLight: "#FADBD8",
+  success: "#27AE60",
+  successLight: "#D5F5E3",
+  yellow: "#F39C12",
+  yellowLight: "#FEF9E7",
+  yellowBorder: "#F9E79F"
+};
+const F = {
+  s: "'Playfair Display',Georgia,serif",
+  n: "'Inter',sans-serif"
+};
+const WA = "5554999225885";
+const SURGERIES = [{
+  cat: "Face e Cabeça",
+  items: ["Ritidoplastia (lifting facial)", "Blefaroplastia (pálpebras)", "Otoplastia"]
+}, {
+  cat: "Mama",
+  items: ["Mamoplastia de aumento (prótese)", "Mastopexia (lifting de mama)", "Mamoplastia redutora", "Mastopexia com prótese", "Reconstrução mamária", "Ginecomastia"]
+}, {
+  cat: "Contorno Corporal",
+  items: ["Lipoaspiração / Lipoescultura", "Abdominoplastia", "Abdominoplastia + lipo (lipo HD)"]
+}, {
+  cat: "Pós-bariátrica",
+  items: ["Abdominoplastia pós-bariátrica", "Mamoplastia pós-bariátrica"]
+}];
+
+// ========== PRE-OP ==========
+const PRE_OP_GERAL = [{
+  titulo: "4 semanas antes",
+  items: ["Suspenda tabaco, cigarros e nicotina — prejudicam cicatrização e aumentam risco de complicações", "Suspenda anticoncepcionais (aumentam risco de trombose) — converse com seu médico sobre alternativas"]
+}, {
+  titulo: "2 semanas antes",
+  items: ["Suspenda AAS, ibuprofeno, anti-inflamatórios e anticoagulantes conforme orientação médica", "Suspenda suplementos vitamínicos (alguns afetam coagulação)", "Lembre-se da consulta pré-cirúrgica com a equipe de anestesistas", "Realize os exames pré-operatórios solicitados e entregue os resultados", "Avise o médico sobre TODAS as medicações de uso contínuo"]
+}, {
+  titulo: "1 semana antes",
+  items: ["Evite bebidas alcoólicas", "Mantenha alimentação equilibrada e boa hidratação", "Confirme data, horário e local da cirurgia", "Organize afastamento do trabalho e ajuda em casa", "Busque suas receitas na farmácia (analgésicos, antibióticos)"]
+}, {
+  titulo: "Dia anterior",
+  items: ["Jejum absoluto de 8 horas antes da cirurgia (inclusive água e chicletes)", "Banho com sabonete antisséptico (Clorexidina) — lave bem axilas, virilha e região a ser operada", "Não use esmalte nas unhas (mãos e pés), cremes, perfumes, desodorante ou maquiagem", "Não use joias, piercings, lentes de contato ou presilhas de cabelo", "Separe roupas largas e confortáveis com abertura frontal (botões ou zíper)"]
+}, {
+  titulo: "O que levar",
+  items: ["Documentos: RG e cartão do convênio", "Todos os exames realizados", "Roupas confortáveis e largas", "Chinelo", "Acompanhante maior de 18 anos (obrigatório — não pode ir sozinha)"]
+}];
+const PRE_OP_EXTRA = {
+  "Mamoplastia de aumento (prótese)": ["Adquira sutiã cirúrgico e meias antitrombos indicados", "Mamografia atualizada pode ser solicitada antes do procedimento", "Treine dormir de barriga para cima — será necessário nas primeiras semanas"],
+  "Mastopexia (lifting de mama)": ["Adquira sutiã cirúrgico e meias antitrombos indicados", "Treine dormir de barriga para cima"],
+  "Mastopexia com prótese": ["Adquira sutiã cirúrgico e meias antitrombos indicados", "Mamografia pode ser solicitada", "Treine dormir de barriga para cima"],
+  "Mamoplastia redutora": ["Adquira sutiã cirúrgico e meias antitrombos indicados", "Mamografia atualizada pode ser solicitada"],
+  "Reconstrução mamária": ["Adquira sutiã/malha cirúrgica e meias antitrombos conforme orientação", "Converse com o médico sobre expectativas realistas do resultado"],
+  "Abdominoplastia": ["Adquira a cinta abdominal e meias antitrombos indicadas pelo médico", "Treine levantar da cama de lado (não usar abdominais)", "Prepare um local em casa com travesseiros para ficar semi-sentada"],
+  "Abdominoplastia + lipo (lipo HD)": ["Adquira a cinta abdominal e meias antitrombos indicadas pelo médico", "Treine levantar da cama de lado", "Prepare local com travesseiros para posição semi-sentada"],
+  "Abdominoplastia pós-bariátrica": ["Adquira a cinta abdominal e meias antitrombos indicadas pelo médico", "Mantenha acompanhamento nutricional atualizado — nutrição adequada é fundamental para cicatrização", "Treine levantar da cama de lado"],
+  "Mamoplastia pós-bariátrica": ["Adquira sutiã cirúrgico e meias antitrombos indicados", "Mantenha acompanhamento nutricional"],
+  "Lipoaspiração / Lipoescultura": ["Adquira a malha/cinta compressiva e meias antitrombos indicadas pelo médico"],
+  "Ginecomastia": ["Adquira o colete/malha compressiva e meias antitrombos indicados pelo médico"],
+  "Ritidoplastia (lifting facial)": ["Prepare travesseiros extras para dormir com cabeceira elevada", "Adquira protetor solar FPS 50+ para uso no pós-operatório"],
+  "Blefaroplastia (pálpebras)": ["Prepare soro fisiológico e chá de camomila para compressas", "Adquira protetor solar FPS 50+", "Se usa óculos, tenha-os limpos e prontos (evitará lentes de contato no pós)"],
+  "Otoplastia": ["Adquira uma bandana/faixa de tenista — será usada por 60 dias após a cirurgia", "Lave e prepare a bandana antes da cirurgia"]
+};
+
+// ========== POST-OP DATA (condensed) ==========
+const POS_OP = {
+  "Blefaroplastia (pálpebras)": {
+    resumo: "Cirurgia das pálpebras que remove excesso de pele e gordura, rejuvenescendo o olhar.",
+    orientacoes: ["Repouso com cabeceira elevada nos primeiros dias", "Compressas frias com soro ou chá de camomila nas pálpebras várias vezes ao dia", "Lave o rosto com sabonete neutro ou de bebê, água morna", "Não troque o Micropore sem orientação", "Não tome sol", "Dieta leve com bastante líquidos"],
+    timeline: [{
+      fase: "Dias 1-3",
+      t: "Repouso e compressas",
+      d: "Repouso com cabeceira elevada. Compressas frias várias vezes ao dia."
+    }, {
+      fase: "Dias 4-7",
+      t: "Higiene gentil",
+      d: "Lave rosto e cabelo com sabonete neutro. Água morna, nunca quente."
+    }, {
+      fase: "Sem. 2-4",
+      t: "Redução do inchaço",
+      d: "Inchaço e roxos diminuem. Continue evitando sol."
+    }, {
+      fase: "Meses 2-6",
+      t: "Resultado definitivo",
+      d: "Resultado final aparece ao longo de meses."
+    }],
+    alertas: ["Dor intensa que não melhora", "Secreção com odor forte", "Vermelhidão que piora", "Febre acima de 38°C", "Alteração súbita na visão"],
+    usaDreno: false
+  },
+  "Otoplastia": {
+    resumo: "Cirurgia de correção das orelhas de abano, reposicionando-as mais próximas à cabeça.",
+    orientacoes: ["Repouso com cabeceira elevada, nunca deite sobre as orelhas", "Cuidado com traumas e pancadas", "Bandagens retiradas no 2° dia", "Após bandagens: lave com sabonete neutro, água morna", "Use bandana de tenista por 60 dias após retirar bandagens", "Compressas de camomila para inchaço"],
+    timeline: [{
+      fase: "Dias 1-2",
+      t: "Bandagens",
+      d: "Mantenha bandagens intactas. Cabeceira elevada. Nunca deite sobre orelhas."
+    }, {
+      fase: "Dias 3-7",
+      t: "Pós-bandagens",
+      d: "Lave gentilmente. Inicie uso da bandana 24h."
+    }, {
+      fase: "Sem. 2-8",
+      t: "Bandana contínua",
+      d: "Bandana por 60 dias. Inchaço e roxos diminuem."
+    }, {
+      fase: "Meses 2-6",
+      t: "Cicatrização",
+      d: "Resultado final ao longo de meses."
+    }],
+    alertas: ["Dor que não cede", "Sangramento nas orelhas", "Vermelhidão ou calor excessivo", "Febre acima de 38°C"],
+    usaDreno: false
+  },
+  "Mamoplastia de aumento (prótese)": {
+    resumo: "Cirurgia para melhorar volume e contorno das mamas com implante mamário.",
+    orientacoes: ["Repouso nas duas primeiras semanas", "Não eleve braços acima dos ombros por 30 dias, não carregue peso", "Não troque o Micropore sem orientação. Seque com secador após banho", "Cuide do dreno: refaça o vácuo, anote volume 2x ao dia", "Sutiã cirúrgico por 60 dias, 24h", "Uma sessão de drenagem linfática por semana", "Dieta leve. Evite carne de porco, frutos-do-mar e peixes crus por 15 dias"],
+    timeline: [{
+      fase: "Dias 1-3",
+      t: "Repouso e drenos",
+      d: "Anote drenos 2x/dia. Braços cautelosos. Sutiã 24h."
+    }, {
+      fase: "Dias 4-14",
+      t: "Drenagem linfática",
+      d: "Inicie drenagem 1x/semana. Caminhadas leves."
+    }, {
+      fase: "Sem. 3-8",
+      t: "Recuperação",
+      d: "Atividades leves. Sutiã 60 dias. Ferroadas são normais."
+    }, {
+      fase: "Meses 2-6",
+      t: "Resultado",
+      d: "Resultado definitivo com meses."
+    }],
+    alertas: ["Febre acima de 38°C", "Vermelhidão intensa na mama", "Secreção com odor", "Dor que não cede", "Assimetria súbita", "Dreno com volume muito alterado"],
+    usaDreno: true
+  },
+  "Mamoplastia redutora": {
+    resumo: "Cirurgia para redução do volume mamário, aliviando desconfortos posturais e estéticos.",
+    orientacoes: ["Repouso nas duas primeiras semanas", "Braços cautelosos, não eleve acima dos ombros", "Micropore: troque só com orientação médica", "Cuide dos drenos e anote volume", "Sutiã cirúrgico por 60 dias, 24h", "Uma sessão de drenagem linfática por semana", "Dieta leve com bastante líquidos"],
+    timeline: [{
+      fase: "Dias 1-3",
+      t: "Repouso e drenos",
+      d: "Anote drenos. Braços cautelosos."
+    }, {
+      fase: "Dias 4-14",
+      t: "Drenagem",
+      d: "Drenagem 1x/semana. Sutiã 24h."
+    }, {
+      fase: "Sem. 3-8",
+      t: "Recuperação",
+      d: "Atividades leves. Sutiã 60 dias."
+    }, {
+      fase: "Meses 2-6",
+      t: "Resultado",
+      d: "Resultado definitivo com meses."
+    }],
+    alertas: ["Febre acima de 38°C", "Vermelhidão na mama", "Secreção com odor", "Dor que não cede"],
+    usaDreno: true
+  },
+  "Mastopexia (lifting de mama)": {
+    resumo: "Cirurgia de levantamento das mamas, corrigindo a queda (ptose) mamária.",
+    orientacoes: ["Repouso nas duas primeiras semanas", "Braços cautelosos, não eleve acima dos ombros", "Micropore: troque só com orientação", "Sutiã cirúrgico por 60 dias, 24h", "Uma sessão de drenagem linfática por semana", "Evite sol nas cicatrizes"],
+    timeline: [{
+      fase: "Dias 1-3",
+      t: "Repouso",
+      d: "Movimentação cautelosa. Sutiã 24h."
+    }, {
+      fase: "Dias 4-14",
+      t: "Drenagem",
+      d: "Drenagem 1x/semana. Cuidado com Micropore."
+    }, {
+      fase: "Sem. 3-8",
+      t: "Recuperação",
+      d: "Atividades leves. Evite sol nas cicatrizes."
+    }, {
+      fase: "Meses 2-6",
+      t: "Resultado",
+      d: "Resultado final com meses."
+    }],
+    alertas: ["Febre acima de 38°C", "Vermelhidão na mama", "Secreção com odor", "Abertura de pontos"],
+    usaDreno: false
+  },
+  "Mastopexia com prótese": {
+    resumo: "Combina levantamento das mamas com implantes mamários.",
+    orientacoes: ["Repouso nas duas primeiras semanas", "Braços cautelosos por 30 dias", "Micropore: troque só com orientação", "Cuide do dreno: anote volume 2x/dia", "Sutiã cirúrgico por 60 dias, 24h", "Uma sessão de drenagem linfática por semana", "Dieta leve. Evite carne de porco e frutos-do-mar por 15 dias"],
+    timeline: [{
+      fase: "Dias 1-3",
+      t: "Repouso e drenos",
+      d: "Anote drenos 2x/dia. Sutiã 24h."
+    }, {
+      fase: "Dias 4-14",
+      t: "Drenagem",
+      d: "Drenagem 1x/semana. Caminhadas leves."
+    }, {
+      fase: "Sem. 3-8",
+      t: "Recuperação",
+      d: "Atividades leves. Sutiã 60 dias."
+    }, {
+      fase: "Meses 2-6",
+      t: "Resultado",
+      d: "Resultado definitivo com meses."
+    }],
+    alertas: ["Febre acima de 38°C", "Vermelhidão na mama", "Secreção com odor", "Assimetria súbita", "Dreno muito alterado"],
+    usaDreno: true
+  },
+  "Reconstrução mamária": {
+    resumo: "Restaura a forma da mama após mastectomia ou trauma.",
+    orientacoes: ["Repouso rigoroso nas primeiras semanas", "Braços com extrema cautela", "Cuide dos drenos e curativos rigorosamente", "Use sutiã/malha conforme orientado", "Compareça a todas as consultas de retorno"],
+    timeline: [{
+      fase: "Dias 1-5",
+      t: "Repouso rigoroso",
+      d: "Cuidados intensivos nos drenos e curativos."
+    }, {
+      fase: "Dias 6-14",
+      t: "Acompanhamento",
+      d: "Consultas de retorno. Movimentação gradual."
+    }, {
+      fase: "Sem. 3-8",
+      t: "Recuperação",
+      d: "Retorno lento às atividades."
+    }, {
+      fase: "Meses 2-12",
+      t: "Resultado",
+      d: "Resultado ao longo de meses. Acompanhamento contínuo."
+    }],
+    alertas: ["Febre acima de 38°C", "Infecção na ferida", "Secreção alterada", "Dor intensa"],
+    usaDreno: true
+  },
+  "Abdominoplastia": {
+    resumo: "Remove excesso de pele e gordura do abdômen, com plicatura da musculatura abdominal.",
+    orientacoes: ["Caminhe \"curvada\" nos primeiros dias", "Eleve pernas ao deitar, não force musculatura abdominal", "Não troque Micropore sem orientação. No umbigo: Micropore + gaze", "Cuide do dreno e anote volume diariamente", "Cinta por 60 dias", "Uma sessão de drenagem linfática por semana, a partir do 2° dia", "Dieta leve com bastante líquidos"],
+    timeline: [{
+      fase: "Dias 1-3",
+      t: "Postura curvada",
+      d: "Caminhe curvada. Anote dreno. Cinta 24h."
+    }, {
+      fase: "Dias 4-14",
+      t: "Drenagem",
+      d: "Drenagem 1x/semana. Líquido pela lipo diminui."
+    }, {
+      fase: "Sem. 3-8",
+      t: "Retorno gradual",
+      d: "Postura endireita aos poucos. Cinta 60 dias."
+    }, {
+      fase: "Meses 2-6",
+      t: "Resultado",
+      d: "Resultado com meses. Púbis desincha."
+    }],
+    alertas: ["Febre acima de 38°C", "Sangramento ativo", "Secreção com odor", "Dor que não cede", "Dreno muito alterado"],
+    usaDreno: true
+  },
+  "Abdominoplastia + lipo (lipo HD)": {
+    resumo: "Abdominoplastia com lipoaspiração de alta definição para contorno corporal definido.",
+    orientacoes: ["Caminhe curvada nos primeiros dias", "Eleve pernas ao deitar", "Cuide do Micropore e do umbigo", "Cuide do dreno e anote volume", "Cinta por 60 dias", "Uma sessão de drenagem linfática por semana, a partir do 2° dia", "Dieta leve com bastante líquidos"],
+    timeline: [{
+      fase: "Dias 1-3",
+      t: "Postura curvada",
+      d: "Caminhe curvada. Anote dreno. Cinta 24h."
+    }, {
+      fase: "Dias 4-14",
+      t: "Drenagem",
+      d: "Drenagem 1x/semana. Edema da lipo HD é normal."
+    }, {
+      fase: "Sem. 3-8",
+      t: "Definição",
+      d: "Resultado da lipo HD começa a aparecer."
+    }, {
+      fase: "Meses 2-6",
+      t: "Resultado",
+      d: "Definição final com meses."
+    }],
+    alertas: ["Febre acima de 38°C", "Sangramento", "Secreção com odor", "Dor que não cede"],
+    usaDreno: true
+  },
+  "Lipoaspiração / Lipoescultura": {
+    resumo: "Remove depósitos de gordura localizada, remodelando o contorno corporal.",
+    orientacoes: ["Caminhadas leves desde o 1° dia", "Malha/cinta compressiva por 60 dias, 24h", "Líquido sanguinolento pelas incisões é normal", "Uma sessão de drenagem linfática por semana, a partir do 2° dia", "Evite sol nas áreas operadas", "Dieta leve com bastante líquidos"],
+    timeline: [{
+      fase: "Dias 1-3",
+      t: "Repouso e compressão",
+      d: "Caminhadas leves. Malha 24h."
+    }, {
+      fase: "Dias 4-14",
+      t: "Drenagem",
+      d: "Drenagem 1x/semana. Edema normal."
+    }, {
+      fase: "Sem. 3-8",
+      t: "Edema diminui",
+      d: "Atividades leves. Malha 60 dias."
+    }, {
+      fase: "Meses 2-6",
+      t: "Resultado",
+      d: "Resultado final com meses."
+    }],
+    alertas: ["Febre acima de 38°C", "Sangramento ativo", "Dor intensa", "Endurecimento excessivo"],
+    usaDreno: false
+  },
+  "Ritidoplastia (lifting facial)": {
+    resumo: "Rejuvenescimento facial que suaviza rugas e flacidez no rosto e pescoço.",
+    orientacoes: ["Cabeceira elevada por 2 semanas. Não deite de lado", "Compressas frias 10-15min várias vezes ao dia", "Limpe incisões com sabonete neutro", "Roxos mudam de cor: roxo → verde → amarelo", "Protetor solar no rosto por 3 meses", "Evite exercícios por 30 dias"],
+    timeline: [{
+      fase: "Dias 1-3",
+      t: "Repouso e curativos",
+      d: "Cabeceira elevada. Compressas frias. Não deite de lado."
+    }, {
+      fase: "Dias 5-10",
+      t: "Retirada de pontos",
+      d: "Pontos faciais entre 5-7 dias. Inchaço diminui."
+    }, {
+      fase: "Sem. 2-4",
+      t: "Recuperação",
+      d: "Retorno social após 15 dias. Proteção solar."
+    }, {
+      fase: "Meses 1-6",
+      t: "Resultado",
+      d: "Resultado entre 3-6 meses."
+    }],
+    alertas: ["Febre acima de 38°C", "Sangramento ativo", "Dor intensa", "Dormência prolongada"],
+    usaDreno: false
+  },
+  "Ginecomastia": {
+    resumo: "Corrige excesso de tecido mamário no homem, devolvendo contorno torácico masculino.",
+    orientacoes: ["Repouso nas duas primeiras semanas", "Braços cautelosos, não eleve acima dos ombros", "Micropore: troque só com orientação", "Colete/malha cirúrgica por 60 dias, 24h", "Uma sessão de drenagem linfática por semana, a partir do 2° dia", "Hirudoid Gel pode ser usado nos roxos"],
+    timeline: [{
+      fase: "Dias 1-3",
+      t: "Repouso e colete",
+      d: "Colete 24h. Braços cautelosos."
+    }, {
+      fase: "Dias 4-14",
+      t: "Drenagem",
+      d: "Drenagem 1x/semana. Hirudoid nos roxos."
+    }, {
+      fase: "Sem. 3-8",
+      t: "Recuperação",
+      d: "Atividades leves. Colete 60 dias."
+    }, {
+      fase: "Meses 2-6",
+      t: "Resultado",
+      d: "Resultado com meses."
+    }],
+    alertas: ["Febre acima de 38°C", "Vermelhidão intensa", "Secreção com odor", "Assimetria súbita"],
+    usaDreno: false
+  },
+  "Abdominoplastia pós-bariátrica": {
+    resumo: "Remove grande excesso de pele após perda massiva de peso.",
+    orientacoes: ["Caminhe curvada nos primeiros dias", "Eleve pernas ao deitar", "Cuide de Micropore, umbigo e drenos", "Cinta por 60 dias", "Uma sessão de drenagem linfática por semana", "Nutrição adequada é especialmente importante"],
+    timeline: [{
+      fase: "Dias 1-3",
+      t: "Postura curvada",
+      d: "Caminhe curvada. Anote dreno. Cinta 24h."
+    }, {
+      fase: "Dias 4-14",
+      t: "Drenagem e nutrição",
+      d: "Drenagem 1x/semana. Atenção à nutrição."
+    }, {
+      fase: "Sem. 3-8",
+      t: "Recuperação",
+      d: "Postura normaliza. Cinta 60 dias."
+    }, {
+      fase: "Meses 2-12",
+      t: "Resultado",
+      d: "Resultado ao longo de meses."
+    }],
+    alertas: ["Febre acima de 38°C", "Sangramento", "Secreção com odor", "Abertura de cicatriz"],
+    usaDreno: true
+  },
+  "Mamoplastia pós-bariátrica": {
+    resumo: "Corrige excesso de pele e queda das mamas após perda massiva de peso.",
+    orientacoes: ["Repouso nas duas primeiras semanas", "Braços cautelosos", "Cuide dos drenos e anote volume", "Sutiã cirúrgico por 60 dias, 24h", "Uma sessão de drenagem linfática por semana", "Mantenha nutrição adequada"],
+    timeline: [{
+      fase: "Dias 1-3",
+      t: "Repouso e drenos",
+      d: "Anote drenos. Sutiã 24h."
+    }, {
+      fase: "Dias 4-14",
+      t: "Drenagem",
+      d: "Drenagem 1x/semana. Nutrição adequada."
+    }, {
+      fase: "Sem. 3-8",
+      t: "Recuperação",
+      d: "Atividades leves. Sutiã 60 dias."
+    }, {
+      fase: "Meses 2-12",
+      t: "Resultado",
+      d: "Resultado com meses."
+    }],
+    alertas: ["Febre acima de 38°C", "Vermelhidão na mama", "Secreção com odor", "Abertura de cicatriz"],
+    usaDreno: true
+  }
+};
+const FAQS_POR_CIRURGIA = {
+  "Blefaroplastia (pálpebras)": [{
+    q: "Quanto tempo dura o inchaço nos olhos?",
+    a: "O pico ocorre nos dias 2-3. Reduz significativamente em 2 semanas, mas inchaço residual pode durar meses."
+  }, {
+    q: "Posso usar lentes de contato?",
+    a: "Evite por pelo menos 2 semanas. Use óculos neste período."
+  }, {
+    q: "Quando posso usar maquiagem nos olhos?",
+    a: "Geralmente após 10-14 dias, quando as incisões estiverem bem cicatrizadas."
+  }, {
+    q: "A visão fica alterada após a cirurgia?",
+    a: "Pode haver visão embaçada temporária pelo inchaço. Se persistir ou piorar, contate o médico."
+  }],
+  "Otoplastia": [{
+    q: "Preciso usar a bandana o tempo todo?",
+    a: "Sim, por 60 dias, 24h por dia. Ela protege as orelhas e mantém o resultado."
+  }, {
+    q: "Posso lavar o cabelo?",
+    a: "Após retirada das bandagens (2° dia). Use xampu neutro e água morna."
+  }, {
+    q: "Posso usar fones de ouvido?",
+    a: "Evite por pelo menos 30 dias. Prefira caixas de som neste período."
+  }, {
+    q: "Quando posso praticar esportes?",
+    a: "Esportes de contato somente após 3 meses. Caminhadas leves após 2 semanas."
+  }],
+  "Mamoplastia de aumento (prótese)": [{
+    q: "Quando a prótese acomoda?",
+    a: "O implante leva de 3 a 6 meses para acomodar completamente. A mama vai assumindo forma natural gradualmente."
+  }, {
+    q: "Posso dormir de lado?",
+    a: "Evite nas primeiras 3-4 semanas. Depois, gradualmente, pode dormir de lado. Evite de bruços por 2 meses."
+  }, {
+    q: "Quando posso tirar o sutiã cirúrgico?",
+    a: "Use por 60 dias, 24h. Após esse período, o médico liberará o uso de sutiãs comuns."
+  }, {
+    q: "A sensibilidade do mamilo volta?",
+    a: "Alterações de sensibilidade são comuns e podem durar semanas a meses. A sensibilidade volta gradualmente."
+  }, {
+    q: "Posso fazer exercícios com os braços?",
+    a: "Exercícios leves após 30 dias. Exercícios com peitoral somente após liberação médica (60-90 dias)."
+  }],
+  "Mamoplastia redutora": [{
+    q: "Posso amamentar após a redução?",
+    a: "Em muitos casos sim, mas depende da técnica utilizada. Converse com o médico sobre esta possibilidade."
+  }, {
+    q: "A mama pode voltar a crescer?",
+    a: "Ganho significativo de peso pode aumentar o volume. Mantenha peso estável para preservar o resultado."
+  }, {
+    q: "Quando o resultado final aparece?",
+    a: "A forma se define em 3-6 meses. Cicatrizes continuam amadurecendo por até 18 meses."
+  }, {
+    q: "As cicatrizes ficam muito visíveis?",
+    a: "Nos primeiros meses ficam avermelhadas. Com o tempo clareiam e ficam discretas. Evite sol nas cicatrizes."
+  }],
+  "Abdominoplastia": [{
+    q: "Quando posso andar ereta?",
+    a: "A postura se endireita gradualmente. A maioria das pacientes fica ereta em 7-14 dias."
+  }, {
+    q: "É normal o púbis inchar?",
+    a: "Sim, o edema migra para a região inferior por gravidade. Resolve em semanas."
+  }, {
+    q: "Quando retiram o dreno?",
+    a: "Quando o débito cair abaixo do limiar definido pelo médico, geralmente entre 5-14 dias."
+  }, {
+    q: "Posso engravidar depois?",
+    a: "Sim, mas uma gestação pode alterar o resultado. Recomenda-se operar após todas as gestações desejadas."
+  }, {
+    q: "A cinta precisa ser 24h mesmo?",
+    a: "Sim, por 60 dias. Retire apenas para banho. Ela reduz inchaço e ajuda na cicatrização."
+  }],
+  "Lipoaspiração / Lipoescultura": [{
+    q: "Quando vou ver o resultado final?",
+    a: "O inchaço demora 3-6 meses para resolver completamente. O resultado final aparece gradualmente."
+  }, {
+    q: "A gordura pode voltar?",
+    a: "As células removidas não voltam. Mas ganho de peso pode aumentar células restantes em outras áreas."
+  }, {
+    q: "O líquido que sai pelas incisões é normal?",
+    a: "Sim, é líquido da infiltração anestésica. Diminui progressivamente nos primeiros dias."
+  }, {
+    q: "Preciso usar a malha por quanto tempo?",
+    a: "Por 60 dias, 24h. Ela modela o contorno e reduz o inchaço."
+  }],
+  "Ritidoplastia (lifting facial)": [{
+    q: "Quando os roxos desaparecem?",
+    a: "Mudam de cor ao longo de 2-3 semanas (roxo → verde → amarelo) até desaparecer."
+  }, {
+    q: "Quando posso lavar o cabelo?",
+    a: "Geralmente após 48h, com cuidado nas incisões. Use xampu neutro."
+  }, {
+    q: "Fico com aparência natural?",
+    a: "Sim. O resultado moderno do lifting é rejuvenescimento natural, sem aparência 'esticada'."
+  }, {
+    q: "Quando posso me expor ao sol?",
+    a: "Protetor solar FPS 50+ por 3 meses. Evite sol direto nas cicatrizes por 6 meses."
+  }],
+  "Ginecomastia": [{
+    q: "Quando posso fazer academia?",
+    a: "Exercícios leves após 30 dias. Exercícios com peitoral após 60-90 dias conforme liberação."
+  }, {
+    q: "A ginecomastia pode voltar?",
+    a: "É raro. Mantenha peso estável e evite substâncias que possam causar recidiva."
+  }, {
+    q: "O colete incomoda muito?",
+    a: "Nos primeiros dias pode incomodar, mas é essencial. Com o tempo você se adapta."
+  }, {
+    q: "Fico com cicatriz visível?",
+    a: "A incisão é feita na borda da aréola, ficando muito discreta após a cicatrização."
+  }]
+};
+const FAQS_DEFAULT = [{
+  q: "Quando posso tomar banho?",
+  a: "Geralmente após 48h. Evite água quente e jatos diretos na região."
+}, {
+  q: "Posso dirigir?",
+  a: "Normalmente após 7-10 dias, sem medicações que causem sonolência."
+}, {
+  q: "O que é o Micropore?",
+  a: "Esparadrapo sobre a cicatriz que ajuda na cicatrização. Troque só com orientação."
+}, {
+  q: "O inchaço é normal?",
+  a: "Sim, é parte natural da recuperação e pode durar semanas a meses."
+}, {
+  q: "O que é drenagem linfática?",
+  a: "Massagem que reduz inchaço e melhora circulação. Faça com profissional qualificado."
+}];
+
+// Adaptive symptoms: level changes by post-op phase
+const getSintomas = dia => {
+  // fase: 1=dias 1-5, 2=dias 6-30, 3=dia 31+
+  const f = dia <= 5 ? 1 : dia <= 30 ? 2 : 3;
+  return [{
+    id: "inchaco",
+    label: "Inchaço",
+    icon: "💧",
+    nivel: "green",
+    msg: f <= 2 ? "Normal — diminui ao longo de semanas." : "Normal se leve. Se surgiu agora, monitore."
+  }, {
+    id: "dor_leve",
+    label: "Dor leve/moderada",
+    icon: "😣",
+    nivel: f === 1 ? "green" : f === 2 ? "green" : "yellow",
+    msg: f <= 2 ? "Normal — use analgésicos prescritos." : "Atenção — dor persistente após 30 dias deve ser avaliada."
+  }, {
+    id: "dor_int",
+    label: "Dor intensa que não cede",
+    icon: "🔴",
+    nivel: "red",
+    msg: "Contate o Dr. Francisco."
+  }, {
+    id: "roxos",
+    label: "Roxos (equimoses)",
+    icon: "🟣",
+    nivel: f <= 2 ? "green" : "yellow",
+    msg: f <= 2 ? "Normal — desaparecem em 2-3 semanas." : "Roxos novos após 30 dias devem ser avaliados."
+  }, {
+    id: "ferroadas",
+    label: "Ferroadas/agulhadas",
+    icon: "⚡",
+    nivel: "green",
+    msg: "Normal — recuperação dos nervos."
+  }, {
+    id: "coceira",
+    label: "Coceira",
+    icon: "🤏",
+    nivel: "green",
+    msg: "Normal — sinal de cicatrização."
+  }, {
+    id: "dormencia",
+    label: "Dormência",
+    icon: "🫥",
+    nivel: "green",
+    msg: "Normal — sensibilidade volta com o tempo."
+  }, {
+    id: "endurec",
+    label: "Endurecimento",
+    icon: "✊",
+    nivel: f <= 2 ? "green" : "yellow",
+    msg: f <= 2 ? "Normal — fibrose faz parte da cicatrização." : "Atenção — endurecimento tardio deve ser avaliado. A drenagem linfática pode ajudar."
+  }, {
+    id: "sec_clara",
+    label: "Secreção clara/rosada",
+    icon: "💦",
+    nivel: f === 1 ? "green" : "yellow",
+    msg: f === 1 ? "Normal nos primeiros dias." : "Monitore — se aumentar ou mudar de cor, contate o médico."
+  }, {
+    id: "sec_odor",
+    label: "Secreção com odor",
+    icon: "⚠️",
+    nivel: "red",
+    msg: "Contate o Dr. Francisco imediatamente."
+  }, {
+    id: "febre_l",
+    label: "Febre leve (37-37.9°C)",
+    icon: "🌡️",
+    nivel: "yellow",
+    msg: f === 1 ? "Atenção — febre leve pode ocorrer, mas monitore de perto." : f === 2 ? "Monitore — se persistir ou subir, contate." : "Contate o médico — febre tardia precisa de avaliação."
+  }, {
+    id: "febre_a",
+    label: "Febre acima de 38°C",
+    icon: "🔥",
+    nivel: "red",
+    msg: "Contate o Dr. Francisco agora."
+  }, {
+    id: "verm",
+    label: "Vermelhidão/calor",
+    icon: "🟥",
+    nivel: "red",
+    msg: "Contate o Dr. Francisco imediatamente."
+  }, {
+    id: "nausea",
+    label: "Náusea/enjoo",
+    icon: "🤢",
+    nivel: f === 1 ? "green" : "yellow",
+    msg: f === 1 ? "Normal nos primeiros dias (efeito da anestesia)." : "Atenção — náusea tardia deve ser avaliada."
+  }, {
+    id: "insonia",
+    label: "Dificuldade p/ dormir",
+    icon: "😴",
+    nivel: "green",
+    msg: "Normal — use travesseiros para acomodar."
+  }, {
+    id: "sangr",
+    label: "Sangramento ativo",
+    icon: "🩸",
+    nivel: f === 1 ? "yellow" : "red",
+    msg: f === 1 ? "Monitore — pequeno sangramento pode ocorrer. Se intenso, contate." : "Atenção urgente — contate ou vá ao PS."
+  }];
+};
+const NV = {
+  green: {
+    bg: "#D5F5E3",
+    bd: "#A9DFBF",
+    c: "#1E8449",
+    l: "Normal",
+    e: "🟢"
+  },
+  yellow: {
+    bg: "#FEF9E7",
+    bd: "#F9E79F",
+    c: "#B7950B",
+    l: "Atenção",
+    e: "🟡"
+  },
+  red: {
+    bg: "#FADBD8",
+    bd: "#E6B0AA",
+    c: "#C0392B",
+    l: "Contate o médico",
+    e: "🔴"
+  }
+};
+const today = () => {
+  const d = new Date();
+  return `${String(d.getDate()).padStart(2, "0")}/${String(d.getMonth() + 1).padStart(2, "0")}/${d.getFullYear()}`;
+};
+const emptyDrains = () => Array.from({
+  length: 10
+}, (_, i) => ({
+  id: i,
+  data: i === 0 ? today() : "",
+  dir: "",
+  esq: ""
+}));
+const daysBetween = (d1, d2) => Math.max(0, Math.floor((d2 - d1) / (1000 * 60 * 60 * 24)));
+const fmtDate = d => `${String(d.getDate()).padStart(2, "0")}/${String(d.getMonth() + 1).padStart(2, "0")}/${d.getFullYear()}`;
+
+// ========== PERSISTENCE ==========
+const store = {
+  async get(key) {
+    try {
+      const v = localStorage.getItem("fmb_" + key);
+      return v ? JSON.parse(v) : null;
+    } catch {
+      return null;
+    }
+  },
+  async set(key, val) {
+    try {
+      if (val === null) localStorage.removeItem("fmb_" + key);else localStorage.setItem("fmb_" + key, JSON.stringify(val));
+    } catch {}
+  }
+};
+
+// ========== ICONS ==========
+const I = {
+  Home: () => /*#__PURE__*/React.createElement("svg", {
+    width: "20",
+    height: "20",
+    viewBox: "0 0 24 24",
+    fill: "none",
+    stroke: "currentColor",
+    strokeWidth: "2",
+    strokeLinecap: "round",
+    strokeLinejoin: "round"
+  }, /*#__PURE__*/React.createElement("path", {
+    d: "M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"
+  }), /*#__PURE__*/React.createElement("polyline", {
+    points: "9 22 9 12 15 12 15 22"
+  })),
+  Heart: () => /*#__PURE__*/React.createElement("svg", {
+    width: "20",
+    height: "20",
+    viewBox: "0 0 24 24",
+    fill: "none",
+    stroke: "currentColor",
+    strokeWidth: "2",
+    strokeLinecap: "round",
+    strokeLinejoin: "round"
+  }, /*#__PURE__*/React.createElement("path", {
+    d: "M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z"
+  })),
+  Thermo: () => /*#__PURE__*/React.createElement("svg", {
+    width: "20",
+    height: "20",
+    viewBox: "0 0 24 24",
+    fill: "none",
+    stroke: "currentColor",
+    strokeWidth: "2",
+    strokeLinecap: "round",
+    strokeLinejoin: "round"
+  }, /*#__PURE__*/React.createElement("path", {
+    d: "M14 14.76V3.5a2.5 2.5 0 00-5 0v11.26a4.5 4.5 0 105 0z"
+  })),
+  Clip: () => /*#__PURE__*/React.createElement("svg", {
+    width: "20",
+    height: "20",
+    viewBox: "0 0 24 24",
+    fill: "none",
+    stroke: "currentColor",
+    strokeWidth: "2",
+    strokeLinecap: "round",
+    strokeLinejoin: "round"
+  }, /*#__PURE__*/React.createElement("path", {
+    d: "M16 4h2a2 2 0 012 2v14a2 2 0 01-2 2H6a2 2 0 01-2-2V6a2 2 0 012-2h2"
+  }), /*#__PURE__*/React.createElement("rect", {
+    x: "8",
+    y: "2",
+    width: "8",
+    height: "4",
+    rx: "1"
+  })),
+  Users: () => /*#__PURE__*/React.createElement("svg", {
+    width: "20",
+    height: "20",
+    viewBox: "0 0 24 24",
+    fill: "none",
+    stroke: "currentColor",
+    strokeWidth: "2",
+    strokeLinecap: "round",
+    strokeLinejoin: "round"
+  }, /*#__PURE__*/React.createElement("path", {
+    d: "M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"
+  }), /*#__PURE__*/React.createElement("circle", {
+    cx: "9",
+    cy: "7",
+    r: "4"
+  }), /*#__PURE__*/React.createElement("path", {
+    d: "M23 21v-2a4 4 0 00-3-3.87"
+  }), /*#__PURE__*/React.createElement("path", {
+    d: "M16 3.13a4 4 0 010 7.75"
+  })),
+  Phone: () => /*#__PURE__*/React.createElement("svg", {
+    width: "20",
+    height: "20",
+    viewBox: "0 0 24 24",
+    fill: "none",
+    stroke: "currentColor",
+    strokeWidth: "2",
+    strokeLinecap: "round",
+    strokeLinejoin: "round"
+  }, /*#__PURE__*/React.createElement("path", {
+    d: "M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6 19.79 19.79 0 01-3.07-8.67A2 2 0 014.11 2h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"
+  })),
+  Chev: () => /*#__PURE__*/React.createElement("svg", {
+    width: "16",
+    height: "16",
+    viewBox: "0 0 24 24",
+    fill: "none",
+    stroke: "currentColor",
+    strokeWidth: "2",
+    strokeLinecap: "round",
+    strokeLinejoin: "round"
+  }, /*#__PURE__*/React.createElement("polyline", {
+    points: "9 18 15 12 9 6"
+  })),
+  Check: () => /*#__PURE__*/React.createElement("svg", {
+    width: "18",
+    height: "18",
+    viewBox: "0 0 24 24",
+    fill: "none",
+    stroke: "currentColor",
+    strokeWidth: "2.5",
+    strokeLinecap: "round",
+    strokeLinejoin: "round"
+  }, /*#__PURE__*/React.createElement("polyline", {
+    points: "20 6 9 17 4 12"
+  })),
+  Plus: () => /*#__PURE__*/React.createElement("svg", {
+    width: "16",
+    height: "16",
+    viewBox: "0 0 24 24",
+    fill: "none",
+    stroke: "currentColor",
+    strokeWidth: "2.5",
+    strokeLinecap: "round",
+    strokeLinejoin: "round"
+  }, /*#__PURE__*/React.createElement("line", {
+    x1: "12",
+    y1: "5",
+    x2: "12",
+    y2: "19"
+  }), /*#__PURE__*/React.createElement("line", {
+    x1: "5",
+    y1: "12",
+    x2: "19",
+    y2: "12"
+  })),
+  Back: () => /*#__PURE__*/React.createElement("svg", {
+    width: "18",
+    height: "18",
+    viewBox: "0 0 24 24",
+    fill: "none",
+    stroke: "currentColor",
+    strokeWidth: "2",
+    strokeLinecap: "round",
+    strokeLinejoin: "round"
+  }, /*#__PURE__*/React.createElement("line", {
+    x1: "19",
+    y1: "12",
+    x2: "5",
+    y2: "12"
+  }), /*#__PURE__*/React.createElement("polyline", {
+    points: "12 19 5 12 12 5"
+  })),
+  Share: () => /*#__PURE__*/React.createElement("svg", {
+    width: "18",
+    height: "18",
+    viewBox: "0 0 24 24",
+    fill: "none",
+    stroke: "currentColor",
+    strokeWidth: "2",
+    strokeLinecap: "round",
+    strokeLinejoin: "round"
+  }, /*#__PURE__*/React.createElement("circle", {
+    cx: "18",
+    cy: "5",
+    r: "3"
+  }), /*#__PURE__*/React.createElement("circle", {
+    cx: "6",
+    cy: "12",
+    r: "3"
+  }), /*#__PURE__*/React.createElement("circle", {
+    cx: "18",
+    cy: "19",
+    r: "3"
+  }), /*#__PURE__*/React.createElement("line", {
+    x1: "8.59",
+    y1: "13.51",
+    x2: "15.42",
+    y2: "17.49"
+  }), /*#__PURE__*/React.createElement("line", {
+    x1: "15.41",
+    y1: "6.51",
+    x2: "8.59",
+    y2: "10.49"
+  })),
+  Whats: () => /*#__PURE__*/React.createElement("svg", {
+    width: "20",
+    height: "20",
+    viewBox: "0 0 24 24",
+    fill: "currentColor"
+  }, /*#__PURE__*/React.createElement("path", {
+    d: "M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"
+  })),
+  Info: () => /*#__PURE__*/React.createElement("svg", {
+    width: "16",
+    height: "16",
+    viewBox: "0 0 24 24",
+    fill: "none",
+    stroke: "currentColor",
+    strokeWidth: "2",
+    strokeLinecap: "round",
+    strokeLinejoin: "round"
+  }, /*#__PURE__*/React.createElement("circle", {
+    cx: "12",
+    cy: "12",
+    r: "10"
+  }), /*#__PURE__*/React.createElement("line", {
+    x1: "12",
+    y1: "16",
+    x2: "12",
+    y2: "12"
+  }), /*#__PURE__*/React.createElement("line", {
+    x1: "12",
+    y1: "8",
+    x2: "12.01",
+    y2: "8"
+  })),
+  Alert: () => /*#__PURE__*/React.createElement("svg", {
+    width: "18",
+    height: "18",
+    viewBox: "0 0 24 24",
+    fill: "none",
+    stroke: "currentColor",
+    strokeWidth: "2",
+    strokeLinecap: "round",
+    strokeLinejoin: "round"
+  }, /*#__PURE__*/React.createElement("path", {
+    d: "M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z"
+  }), /*#__PURE__*/React.createElement("line", {
+    x1: "12",
+    y1: "9",
+    x2: "12",
+    y2: "13"
+  }), /*#__PURE__*/React.createElement("line", {
+    x1: "12",
+    y1: "17",
+    x2: "12.01",
+    y2: "17"
+  })),
+  PreOp: () => /*#__PURE__*/React.createElement("svg", {
+    width: "20",
+    height: "20",
+    viewBox: "0 0 24 24",
+    fill: "none",
+    stroke: "currentColor",
+    strokeWidth: "2",
+    strokeLinecap: "round",
+    strokeLinejoin: "round"
+  }, /*#__PURE__*/React.createElement("rect", {
+    x: "3",
+    y: "4",
+    width: "18",
+    height: "18",
+    rx: "2"
+  }), /*#__PURE__*/React.createElement("line", {
+    x1: "16",
+    y1: "2",
+    x2: "16",
+    y2: "6"
+  }), /*#__PURE__*/React.createElement("line", {
+    x1: "8",
+    y1: "2",
+    x2: "8",
+    y2: "6"
+  }), /*#__PURE__*/React.createElement("line", {
+    x1: "3",
+    y1: "10",
+    x2: "21",
+    y2: "10"
+  }))
+};
+const ss = {
+  h2: {
+    fontFamily: F.s,
+    fontSize: 20,
+    color: C.deepOlive,
+    margin: "0 0 4px"
+  },
+  sub: {
+    fontFamily: F.n,
+    fontSize: 12,
+    color: C.warmGold,
+    margin: "0 0 14px"
+  },
+  body: {
+    fontFamily: F.n,
+    fontSize: 13,
+    color: C.richOlive,
+    lineHeight: 1.6,
+    margin: 0
+  },
+  card: {
+    background: C.white,
+    borderRadius: 12,
+    padding: 14,
+    marginBottom: 10,
+    border: `1px solid ${C.sageCream}`
+  },
+  gold: {
+    background: C.parchment,
+    borderRadius: 12,
+    padding: 14,
+    marginBottom: 12,
+    border: `1px solid ${C.mutedGold}`
+  },
+  btn: (bg, fg) => ({
+    padding: "12px 16px",
+    background: bg,
+    color: fg,
+    border: "none",
+    borderRadius: 10,
+    fontFamily: F.n,
+    fontSize: 13,
+    fontWeight: 600,
+    cursor: "pointer",
+    display: "flex",
+    alignItems: "center",
+    justifyContent: "center",
+    gap: 6
+  })
+};
+
+// ========== WELCOME + LGPD CONSENT ==========
+function Welcome({
+  onStart
+}) {
+  const [exp, setExp] = useState(null);
+  const [step, setStep] = useState("consent"); // consent → surgery → date
+  const [surgery, setSurgery] = useState(null);
+  const [dateStr, setDateStr] = useState("");
+  if (step === "consent") return /*#__PURE__*/React.createElement("div", {
+    style: {
+      minHeight: "100vh",
+      background: C.ivory
+    }
+  }, /*#__PURE__*/React.createElement("div", {
+    style: {
+      background: `linear-gradient(135deg, ${C.deepOlive}, ${C.brandGold})`,
+      padding: "40px 24px 28px",
+      textAlign: "center"
+    }
+  }, /*#__PURE__*/React.createElement("div", {
+    style: {
+      fontFamily: F.s,
+      fontSize: 14,
+      letterSpacing: 6,
+      color: C.sageCream,
+      textTransform: "uppercase"
+    }
+  }, "FMB"), /*#__PURE__*/React.createElement("h1", {
+    style: {
+      fontFamily: F.s,
+      fontSize: 24,
+      color: C.ivory,
+      margin: "8px 0",
+      fontWeight: 600
+    }
+  }, "Bem-vinda à sua", /*#__PURE__*/React.createElement("br", null), "Cirurgia"), /*#__PURE__*/React.createElement("p", {
+    style: {
+      fontFamily: F.n,
+      fontSize: 12,
+      color: C.sageCream,
+      margin: 0
+    }
+  }, "Dr. Francisco Madalosso de Bittencourt", /*#__PURE__*/React.createElement("br", null), /*#__PURE__*/React.createElement("span", {
+    style: {
+      letterSpacing: 3,
+      fontSize: 10,
+      textTransform: "uppercase"
+    }
+  }, "Cirurgião Plástico"))), /*#__PURE__*/React.createElement("div", {
+    style: {
+      padding: "20px 16px"
+    }
+  }, /*#__PURE__*/React.createElement("div", {
+    style: ss.gold
+  }, /*#__PURE__*/React.createElement("h3", {
+    style: {
+      fontFamily: F.s,
+      fontSize: 16,
+      color: C.deepOlive,
+      margin: "0 0 10px"
+    }
+  }, "Proteção dos seus dados"), /*#__PURE__*/React.createElement("p", {
+    style: {
+      ...ss.body,
+      fontSize: 12,
+      marginBottom: 10
+    }
+  }, "Este aplicativo coleta dados sobre seu procedimento cirúrgico e recuperação para oferecer orientações personalizadas de pós-operatório."), /*#__PURE__*/React.createElement("p", {
+    style: {
+      ...ss.body,
+      fontSize: 12,
+      marginBottom: 10
+    }
+  }, "Seus dados são armazenados apenas no seu dispositivo. O compartilhamento com o médico via WhatsApp é opcional e de sua iniciativa."), /*#__PURE__*/React.createElement("p", {
+    style: {
+      ...ss.body,
+      fontSize: 12,
+      marginBottom: 10
+    }
+  }, "Em conformidade com a LGPD (Lei 13.709/2018), você pode revogar este consentimento a qualquer momento."), /*#__PURE__*/React.createElement("p", {
+    style: {
+      ...ss.body,
+      fontSize: 12
+    }
+  }, "Controlador: Dr. Francisco Madalosso de Bittencourt — CRM/RS")), /*#__PURE__*/React.createElement("div", {
+    style: {
+      background: C.dangerLight,
+      borderRadius: 12,
+      padding: 14,
+      marginBottom: 16,
+      border: "1px solid #E6B0AA"
+    }
+  }, /*#__PURE__*/React.createElement("p", {
+    style: {
+      fontFamily: F.n,
+      fontSize: 12,
+      color: C.danger,
+      margin: 0,
+      lineHeight: 1.5,
+      fontWeight: 500
+    }
+  }, "⚕️ Este aplicativo é um recurso de apoio e não substitui a avaliação médica presencial. Em caso de emergência, ligue 192 (SAMU) ou dirija-se ao pronto-socorro mais próximo.")), /*#__PURE__*/React.createElement("button", {
+    onClick: () => setStep("surgery"),
+    style: {
+      ...ss.btn(C.brandGold, C.ivory),
+      width: "100%",
+      padding: 14
+    }
+  }, /*#__PURE__*/React.createElement(I.Check, null), " Li e concordo — Continuar")));
+  if (step === "surgery") return /*#__PURE__*/React.createElement("div", {
+    style: {
+      minHeight: "100vh",
+      background: C.ivory
+    }
+  }, /*#__PURE__*/React.createElement("div", {
+    style: {
+      background: `linear-gradient(135deg, ${C.deepOlive}, ${C.brandGold})`,
+      padding: "40px 24px 28px",
+      textAlign: "center"
+    }
+  }, /*#__PURE__*/React.createElement("div", {
+    style: {
+      fontFamily: F.s,
+      fontSize: 14,
+      letterSpacing: 6,
+      color: C.sageCream,
+      textTransform: "uppercase"
+    }
+  }, "FMB"), /*#__PURE__*/React.createElement("h1", {
+    style: {
+      fontFamily: F.s,
+      fontSize: 24,
+      color: C.ivory,
+      margin: "8px 0",
+      fontWeight: 600
+    }
+  }, "Bem-vinda à sua", /*#__PURE__*/React.createElement("br", null), "Cirurgia"), /*#__PURE__*/React.createElement("p", {
+    style: {
+      fontFamily: F.n,
+      fontSize: 12,
+      color: C.sageCream,
+      margin: 0
+    }
+  }, "Dr. Francisco Madalosso de Bittencourt", /*#__PURE__*/React.createElement("br", null), /*#__PURE__*/React.createElement("span", {
+    style: {
+      letterSpacing: 3,
+      fontSize: 10,
+      textTransform: "uppercase"
+    }
+  }, "Cirurgião Plástico"))), /*#__PURE__*/React.createElement("div", {
+    style: {
+      padding: "20px 16px"
+    }
+  }, /*#__PURE__*/React.createElement("p", {
+    style: {
+      fontFamily: F.n,
+      fontSize: 13,
+      color: C.richOlive,
+      marginBottom: 16,
+      textAlign: "center"
+    }
+  }, "Selecione o procedimento que você realizou:"), SURGERIES.map(c => /*#__PURE__*/React.createElement("div", {
+    key: c.cat,
+    style: {
+      marginBottom: 10
+    }
+  }, /*#__PURE__*/React.createElement("button", {
+    onClick: () => setExp(exp === c.cat ? null : c.cat),
+    style: {
+      width: "100%",
+      padding: "12px 14px",
+      background: exp === c.cat ? C.brandGold : C.parchment,
+      color: exp === c.cat ? C.ivory : C.deepOlive,
+      border: `1px solid ${C.mutedGold}`,
+      borderRadius: 10,
+      cursor: "pointer",
+      fontFamily: F.s,
+      fontSize: 14,
+      fontWeight: 600,
+      display: "flex",
+      justifyContent: "space-between",
+      alignItems: "center"
+    }
+  }, c.cat, /*#__PURE__*/React.createElement("span", {
+    style: {
+      transform: exp === c.cat ? "rotate(90deg)" : "none",
+      transition: "transform 0.2s"
+    }
+  }, /*#__PURE__*/React.createElement(I.Chev, null))), exp === c.cat && c.items.map(item => /*#__PURE__*/React.createElement("button", {
+    key: item,
+    onClick: () => {
+      setSurgery(item);
+      setStep("date");
+    },
+    style: {
+      width: "100%",
+      padding: "12px 14px",
+      marginTop: 4,
+      background: C.white,
+      border: `1px solid ${C.sageCream}`,
+      borderRadius: 8,
+      cursor: "pointer",
+      textAlign: "left",
+      fontFamily: F.n,
+      fontSize: 13,
+      color: C.deepOlive,
+      display: "flex",
+      justifyContent: "space-between",
+      alignItems: "center"
+    }
+  }, item, /*#__PURE__*/React.createElement(I.Chev, null)))))));
+
+  // step === "date"
+  return /*#__PURE__*/React.createElement("div", {
+    style: {
+      minHeight: "100vh",
+      background: C.ivory,
+      padding: "20px 16px"
+    }
+  }, /*#__PURE__*/React.createElement("h2", {
+    style: ss.h2
+  }, "Data da sua cirurgia"), /*#__PURE__*/React.createElement("p", {
+    style: ss.sub
+  }, surgery), /*#__PURE__*/React.createElement("p", {
+    style: {
+      ...ss.body,
+      marginBottom: 16
+    }
+  }, "Informe a data da cirurgia (ou data prevista). O app adapta as orientações automaticamente."), (() => {
+    const now = new Date();
+    const minD = new Date(now);
+    minD.setDate(minD.getDate() - 90);
+    const maxD = new Date(now);
+    maxD.setDate(maxD.getDate() + 30);
+    const minStr = minD.toISOString().split("T")[0];
+    const maxStr = maxD.toISOString().split("T")[0];
+    const chosen = dateStr ? new Date(dateStr + "T12:00:00") : null;
+    const isFuture = chosen && chosen > now;
+    return /*#__PURE__*/React.createElement(React.Fragment, null, /*#__PURE__*/React.createElement("input", {
+      type: "date",
+      value: dateStr,
+      min: minStr,
+      max: maxStr,
+      onChange: e => setDateStr(e.target.value),
+      style: {
+        width: "100%",
+        padding: "14px",
+        borderRadius: 10,
+        border: `1px solid ${C.mutedGold}`,
+        fontFamily: F.n,
+        fontSize: 16,
+        color: C.deepOlive,
+        background: C.white,
+        outline: "none",
+        boxSizing: "border-box"
+      }
+    }), /*#__PURE__*/React.createElement("p", {
+      style: {
+        fontFamily: F.n,
+        fontSize: 10,
+        color: C.warmGold,
+        margin: "6px 0 0",
+        textAlign: "center"
+      }
+    }, "Até 30 dias no futuro ou 90 dias no passado"), isFuture && /*#__PURE__*/React.createElement("div", {
+      style: {
+        ...ss.gold,
+        marginTop: 12,
+        display: "flex",
+        gap: 8,
+        alignItems: "flex-start"
+      }
+    }, /*#__PURE__*/React.createElement("span", {
+      style: {
+        color: C.brandGold,
+        marginTop: 1
+      }
+    }, /*#__PURE__*/React.createElement(I.Info, null)), /*#__PURE__*/React.createElement("p", {
+      style: {
+        fontFamily: F.n,
+        fontSize: 12,
+        color: C.richOlive,
+        margin: 0
+      }
+    }, "Cirurgia agendada para ", /*#__PURE__*/React.createElement("strong", null, fmtDate(chosen)), ". O app mostrará os cuidados pré-operatórios até a data da cirurgia.")), /*#__PURE__*/React.createElement("button", {
+      onClick: () => {
+        if (dateStr) onStart(surgery, chosen);
+      },
+      style: {
+        ...ss.btn(C.brandGold, C.ivory),
+        width: "100%",
+        marginTop: 12,
+        padding: 14,
+        opacity: dateStr ? 1 : 0.5
+      }
+    }, isFuture ? "Iniciar preparo pré-operatório" : "Iniciar meu acompanhamento"));
+  })());
+}
+
+// ========== HOME TAB ==========
+function HomeTab({
+  surgery,
+  surgDate,
+  onSOS
+}) {
+  var _d$timeline$fase, _d$timeline$fase2, _d$timeline$fase3, _d$timeline$fase4;
+  const d = POS_OP[surgery] || POS_OP["Abdominoplastia"];
+  const now = new Date();
+  const isFuture = surgDate > now;
+  const diasFaltam = isFuture ? daysBetween(now, surgDate) : 0;
+  const dia = isFuture ? 0 : daysBetween(surgDate, now) + 1;
+  const fase = isFuture ? -1 : dia <= 5 ? 0 : dia <= 14 ? 1 : dia <= 56 ? 2 : 3;
+  return /*#__PURE__*/React.createElement("div", {
+    style: {
+      padding: "0 16px 90px"
+    }
+  }, /*#__PURE__*/React.createElement("div", {
+    style: {
+      background: `linear-gradient(135deg, ${C.deepOlive}, ${C.brandGold})`,
+      borderRadius: 14,
+      padding: "20px 16px",
+      margin: "14px 0 16px"
+    }
+  }, /*#__PURE__*/React.createElement("p", {
+    style: {
+      fontFamily: F.n,
+      fontSize: 10,
+      color: C.sageCream,
+      letterSpacing: 1,
+      textTransform: "uppercase",
+      margin: 0
+    }
+  }, "Seu procedimento"), /*#__PURE__*/React.createElement("h2", {
+    style: {
+      fontFamily: F.s,
+      fontSize: 18,
+      color: C.ivory,
+      margin: "4px 0 10px",
+      fontWeight: 600
+    }
+  }, surgery), /*#__PURE__*/React.createElement("div", {
+    style: {
+      display: "flex",
+      gap: 10
+    }
+  }, /*#__PURE__*/React.createElement("div", {
+    style: {
+      background: "rgba(255,255,255,0.15)",
+      borderRadius: 10,
+      padding: "8px 12px",
+      flex: 1,
+      textAlign: "center"
+    }
+  }, isFuture ? /*#__PURE__*/React.createElement(React.Fragment, null, /*#__PURE__*/React.createElement("p", {
+    style: {
+      fontFamily: F.n,
+      fontSize: 20,
+      color: C.ivory,
+      margin: 0,
+      fontWeight: 700
+    }
+  }, diasFaltam), /*#__PURE__*/React.createElement("p", {
+    style: {
+      fontFamily: F.n,
+      fontSize: 10,
+      color: C.sageCream,
+      margin: 0
+    }
+  }, diasFaltam === 1 ? "dia restante" : "dias restantes")) : /*#__PURE__*/React.createElement(React.Fragment, null, /*#__PURE__*/React.createElement("p", {
+    style: {
+      fontFamily: F.n,
+      fontSize: 24,
+      color: C.ivory,
+      margin: 0,
+      fontWeight: 700
+    }
+  }, dia, "°"), /*#__PURE__*/React.createElement("p", {
+    style: {
+      fontFamily: F.n,
+      fontSize: 10,
+      color: C.sageCream,
+      margin: 0
+    }
+  }, "dia pós-op"))), /*#__PURE__*/React.createElement("div", {
+    style: {
+      background: "rgba(255,255,255,0.15)",
+      borderRadius: 10,
+      padding: "8px 12px",
+      flex: 1,
+      textAlign: "center"
+    }
+  }, /*#__PURE__*/React.createElement("p", {
+    style: {
+      fontFamily: F.n,
+      fontSize: 13,
+      color: C.ivory,
+      margin: 0,
+      fontWeight: 600
+    }
+  }, isFuture ? "Preparo" : ((_d$timeline$fase = d.timeline[fase]) === null || _d$timeline$fase === void 0 ? void 0 : _d$timeline$fase.t) || "Recuperação"), /*#__PURE__*/React.createElement("p", {
+    style: {
+      fontFamily: F.n,
+      fontSize: 10,
+      color: C.sageCream,
+      margin: 0
+    }
+  }, isFuture ? "pré-operatório" : "fase atual")), /*#__PURE__*/React.createElement("div", {
+    style: {
+      background: "rgba(255,255,255,0.15)",
+      borderRadius: 10,
+      padding: "8px 12px",
+      flex: 1,
+      textAlign: "center"
+    }
+  }, /*#__PURE__*/React.createElement("p", {
+    style: {
+      fontFamily: F.n,
+      fontSize: 13,
+      color: C.ivory,
+      margin: 0,
+      fontWeight: 600
+    }
+  }, fmtDate(surgDate)), /*#__PURE__*/React.createElement("p", {
+    style: {
+      fontFamily: F.n,
+      fontSize: 10,
+      color: C.sageCream,
+      margin: 0
+    }
+  }, isFuture ? "data cirurgia" : "operada em")))), isFuture ? /*#__PURE__*/React.createElement(React.Fragment, null, /*#__PURE__*/React.createElement("div", {
+    style: {
+      ...ss.gold,
+      borderLeft: `4px solid ${C.brandGold}`
+    }
+  }, /*#__PURE__*/React.createElement("span", {
+    style: {
+      fontFamily: F.n,
+      fontSize: 10,
+      color: C.brandGold,
+      fontWeight: 700,
+      textTransform: "uppercase",
+      letterSpacing: 1
+    }
+  }, "Preparo pré-operatório"), /*#__PURE__*/React.createElement("h4", {
+    style: {
+      fontFamily: F.s,
+      fontSize: 15,
+      color: C.deepOlive,
+      margin: "4px 0 6px"
+    }
+  }, "Sua cirurgia está agendada"), /*#__PURE__*/React.createElement("p", {
+    style: ss.body
+  }, "Faltam ", /*#__PURE__*/React.createElement("strong", null, diasFaltam, " ", diasFaltam === 1 ? "dia" : "dias"), " para o procedimento. Use a aba ", /*#__PURE__*/React.createElement("strong", null, "Cuidados"), " para consultar todas as orientações de preparo."))) : /*#__PURE__*/React.createElement(React.Fragment, null, /*#__PURE__*/React.createElement("div", {
+    style: {
+      ...ss.gold,
+      borderLeft: `4px solid ${C.brandGold}`
+    }
+  }, /*#__PURE__*/React.createElement("span", {
+    style: {
+      fontFamily: F.n,
+      fontSize: 10,
+      color: C.brandGold,
+      fontWeight: 700,
+      textTransform: "uppercase",
+      letterSpacing: 1
+    }
+  }, (_d$timeline$fase2 = d.timeline[fase]) === null || _d$timeline$fase2 === void 0 ? void 0 : _d$timeline$fase2.fase, " — Fase atual"), /*#__PURE__*/React.createElement("h4", {
+    style: {
+      fontFamily: F.s,
+      fontSize: 15,
+      color: C.deepOlive,
+      margin: "4px 0 6px"
+    }
+  }, (_d$timeline$fase3 = d.timeline[fase]) === null || _d$timeline$fase3 === void 0 ? void 0 : _d$timeline$fase3.t), /*#__PURE__*/React.createElement("p", {
+    style: ss.body
+  }, (_d$timeline$fase4 = d.timeline[fase]) === null || _d$timeline$fase4 === void 0 ? void 0 : _d$timeline$fase4.d))), /*#__PURE__*/React.createElement("div", {
+    style: ss.card
+  }, /*#__PURE__*/React.createElement("h3", {
+    style: {
+      fontFamily: F.s,
+      fontSize: 15,
+      color: C.deepOlive,
+      margin: "0 0 10px"
+    }
+  }, "Orientações do Dr. Francisco"), d.orientacoes.map((o, i) => /*#__PURE__*/React.createElement("div", {
+    key: i,
+    style: {
+      display: "flex",
+      gap: 8,
+      marginBottom: 6
+    }
+  }, /*#__PURE__*/React.createElement("span", {
+    style: {
+      color: C.brandGold,
+      marginTop: 1,
+      flexShrink: 0
+    }
+  }, /*#__PURE__*/React.createElement(I.Check, null)), /*#__PURE__*/React.createElement("p", {
+    style: {
+      ...ss.body,
+      margin: 0
+    }
+  }, o)))), !isFuture && /*#__PURE__*/React.createElement("div", {
+    style: {
+      background: C.dangerLight,
+      borderRadius: 12,
+      padding: 14,
+      border: "1px solid #E6B0AA"
+    }
+  }, /*#__PURE__*/React.createElement("div", {
+    style: {
+      display: "flex",
+      alignItems: "center",
+      gap: 6,
+      marginBottom: 8
+    }
+  }, /*#__PURE__*/React.createElement("span", {
+    style: {
+      color: C.danger
+    }
+  }, /*#__PURE__*/React.createElement(I.Alert, null)), /*#__PURE__*/React.createElement("h3", {
+    style: {
+      fontFamily: F.s,
+      fontSize: 15,
+      color: C.danger,
+      margin: 0
+    }
+  }, "Sinais de alerta")), d.alertas.map((a, i) => /*#__PURE__*/React.createElement("p", {
+    key: i,
+    style: {
+      fontFamily: F.n,
+      fontSize: 12,
+      color: C.deepOlive,
+      margin: "0 0 4px",
+      paddingLeft: 8
+    }
+  }, "• ", a)), /*#__PURE__*/React.createElement("div", {
+    style: {
+      display: "flex",
+      gap: 8,
+      marginTop: 10
+    }
+  }, /*#__PURE__*/React.createElement("button", {
+    onClick: () => {
+      const m = `🚨 *URGENTE — ${surgery} — Dia ${dia}*\n\nPreciso de orientação.\n\n_Bem-vinda à sua Cirurgia_`;
+      window.open(`https://wa.me/${WA}?text=${encodeURIComponent(m)}`, "_blank");
+    },
+    style: {
+      ...ss.btn("#25D366", "#fff"),
+      flex: 1
+    }
+  }, /*#__PURE__*/React.createElement(I.Whats, null), " WhatsApp"), /*#__PURE__*/React.createElement("button", {
+    onClick: onSOS,
+    style: {
+      ...ss.btn(C.danger, "#fff"),
+      flex: 1
+    }
+  }, /*#__PURE__*/React.createElement(I.Phone, null), " SOS"))));
+}
+
+// ========== CUIDADOS TAB (merged with Pre-Op) ==========
+function CuidadosTab({
+  surgery
+}) {
+  const d = POS_OP[surgery] || POS_OP["Abdominoplastia"];
+  const [faq, setFaq] = useState(null);
+  const [view, setView] = useState("pre"); // starts on pre-op
+  return /*#__PURE__*/React.createElement("div", {
+    style: {
+      padding: "16px 16px 90px"
+    }
+  }, /*#__PURE__*/React.createElement("div", {
+    style: {
+      display: "flex",
+      background: C.parchment,
+      borderRadius: 10,
+      padding: 3,
+      marginBottom: 16,
+      border: `1px solid ${C.mutedGold}`
+    }
+  }, [["pre", "Antes da cirurgia"], ["pos", "Após a cirurgia"]].map(([id, label]) => /*#__PURE__*/React.createElement("button", {
+    key: id,
+    onClick: () => setView(id),
+    style: {
+      flex: 1,
+      padding: "10px 8px",
+      borderRadius: 8,
+      border: "none",
+      cursor: "pointer",
+      background: view === id ? C.brandGold : "transparent",
+      color: view === id ? C.ivory : C.mutedGold,
+      fontFamily: F.n,
+      fontSize: 13,
+      fontWeight: view === id ? 700 : 500,
+      transition: "all 0.2s"
+    }
+  }, label))), view === "pre" ? /*#__PURE__*/React.createElement(React.Fragment, null, /*#__PURE__*/React.createElement("h2", {
+    style: ss.h2
+  }, "Preparo Pré-Operatório"), /*#__PURE__*/React.createElement("p", {
+    style: ss.sub
+  }, surgery), PRE_OP_GERAL.map((sec, i) => /*#__PURE__*/React.createElement("div", {
+    key: i,
+    style: {
+      ...ss.gold,
+      marginBottom: 10
+    }
+  }, /*#__PURE__*/React.createElement("h4", {
+    style: {
+      fontFamily: F.s,
+      fontSize: 15,
+      color: C.deepOlive,
+      margin: "0 0 8px"
+    }
+  }, sec.titulo), sec.items.map((it, j) => /*#__PURE__*/React.createElement("div", {
+    key: j,
+    style: {
+      display: "flex",
+      gap: 8,
+      marginBottom: 4
+    }
+  }, /*#__PURE__*/React.createElement("span", {
+    style: {
+      color: C.brandGold,
+      marginTop: 1,
+      flexShrink: 0
+    }
+  }, /*#__PURE__*/React.createElement(I.Check, null)), /*#__PURE__*/React.createElement("p", {
+    style: {
+      ...ss.body,
+      margin: 0,
+      fontSize: 12
+    }
+  }, it))))), PRE_OP_EXTRA[surgery] && /*#__PURE__*/React.createElement("div", {
+    style: {
+      ...ss.gold,
+      marginBottom: 10,
+      borderLeft: `4px solid ${C.brandGold}`
+    }
+  }, /*#__PURE__*/React.createElement("h4", {
+    style: {
+      fontFamily: F.s,
+      fontSize: 15,
+      color: C.deepOlive,
+      margin: "0 0 8px"
+    }
+  }, "Específico — ", surgery), PRE_OP_EXTRA[surgery].map((it, j) => /*#__PURE__*/React.createElement("div", {
+    key: j,
+    style: {
+      display: "flex",
+      gap: 8,
+      marginBottom: 4
+    }
+  }, /*#__PURE__*/React.createElement("span", {
+    style: {
+      color: C.brandGold,
+      marginTop: 1,
+      flexShrink: 0
+    }
+  }, /*#__PURE__*/React.createElement(I.Check, null)), /*#__PURE__*/React.createElement("p", {
+    style: {
+      ...ss.body,
+      margin: 0,
+      fontSize: 12
+    }
+  }, it))))) : /*#__PURE__*/React.createElement(React.Fragment, null, /*#__PURE__*/React.createElement("h2", {
+    style: ss.h2
+  }, "Timeline de Recuperação"), /*#__PURE__*/React.createElement("p", {
+    style: ss.sub
+  }, surgery), /*#__PURE__*/React.createElement("div", {
+    style: {
+      position: "relative",
+      paddingLeft: 18,
+      marginBottom: 24
+    }
+  }, /*#__PURE__*/React.createElement("div", {
+    style: {
+      position: "absolute",
+      left: 5,
+      top: 6,
+      bottom: 6,
+      width: 2,
+      background: `linear-gradient(to bottom, ${C.brandGold}, ${C.mutedGold})`
+    }
+  }), d.timeline.map((t, i) => /*#__PURE__*/React.createElement("div", {
+    key: i,
+    style: {
+      marginBottom: 12,
+      position: "relative"
+    }
+  }, /*#__PURE__*/React.createElement("div", {
+    style: {
+      position: "absolute",
+      left: -15,
+      top: 5,
+      width: 12,
+      height: 12,
+      borderRadius: "50%",
+      background: i === 0 ? C.brandGold : C.parchment,
+      border: `2px solid ${C.brandGold}`
+    }
+  }), /*#__PURE__*/React.createElement("div", {
+    style: {
+      ...ss.gold,
+      marginBottom: 0
+    }
+  }, /*#__PURE__*/React.createElement("span", {
+    style: {
+      fontFamily: F.n,
+      fontSize: 10,
+      color: C.brandGold,
+      fontWeight: 700,
+      textTransform: "uppercase",
+      letterSpacing: 1
+    }
+  }, t.fase), /*#__PURE__*/React.createElement("h4", {
+    style: {
+      fontFamily: F.s,
+      fontSize: 14,
+      color: C.deepOlive,
+      margin: "2px 0 4px"
+    }
+  }, t.t), /*#__PURE__*/React.createElement("p", {
+    style: {
+      ...ss.body,
+      fontSize: 12
+    }
+  }, t.d))))), /*#__PURE__*/React.createElement("h3", {
+    style: {
+      fontFamily: F.s,
+      fontSize: 17,
+      color: C.deepOlive,
+      marginBottom: 10
+    }
+  }, "Dúvidas Frequentes"), (FAQS_POR_CIRURGIA[surgery] || FAQS_DEFAULT).map((f, i) => /*#__PURE__*/React.createElement("div", {
+    key: i,
+    style: {
+      marginBottom: 6
+    }
+  }, /*#__PURE__*/React.createElement("button", {
+    onClick: () => setFaq(faq === i ? null : i),
+    style: {
+      width: "100%",
+      padding: "12px 14px",
+      textAlign: "left",
+      background: faq === i ? C.brandGold : C.white,
+      color: faq === i ? C.ivory : C.deepOlive,
+      border: `1px solid ${C.mutedGold}`,
+      borderRadius: faq === i ? "10px 10px 0 0" : 10,
+      cursor: "pointer",
+      fontFamily: F.n,
+      fontSize: 13,
+      fontWeight: 500,
+      display: "flex",
+      justifyContent: "space-between",
+      alignItems: "center"
+    }
+  }, f.q, /*#__PURE__*/React.createElement("span", {
+    style: {
+      transform: faq === i ? "rotate(90deg)" : "none",
+      transition: "0.2s",
+      flexShrink: 0
+    }
+  }, /*#__PURE__*/React.createElement(I.Chev, null))), faq === i && /*#__PURE__*/React.createElement("div", {
+    style: {
+      padding: "10px 14px",
+      background: C.parchment,
+      border: `1px solid ${C.mutedGold}`,
+      borderTop: "none",
+      borderRadius: "0 0 10px 10px"
+    }
+  }, /*#__PURE__*/React.createElement("p", {
+    style: {
+      ...ss.body,
+      fontSize: 12
+    }
+  }, f.a))))));
+}
+
+// ========== SINTOMAS + DOR ==========
+function SintomasTab({
+  surgery,
+  surgDate
+}) {
+  const [sel, setSel] = useState([]);
+  const [obs, setObs] = useState("");
+  const [pain, setPain] = useState(3);
+  const [painLog, setPainLog] = useState([]);
+  const dia = daysBetween(surgDate, new Date()) + 1;
+  const SINTOMAS = getSintomas(dia);
+
+  // Load persisted pain log
+  useEffect(() => {
+    store.get("fmb-painlog").then(d => {
+      if (d) setPainLog(d);
+    });
+  }, []);
+  const savePainLog = newLog => {
+    setPainLog(newLog);
+    store.set("fmb-painlog", newLog);
+  };
+  const toggle = id => setSel(p => p.includes(id) ? p.filter(x => x !== id) : [...p, id]);
+  const active = SINTOMAS.filter(s => sel.includes(s.id));
+  const hasRed = active.some(s => s.nivel === "red");
+  const faseLabel = dia <= 5 ? "Fase aguda (dias 1-5)" : dia <= 30 ? "Fase de recuperação (dias 6-30)" : "Fase tardia (dia 31+)";
+  const logPain = () => {
+    const t = new Date().toLocaleTimeString("pt-BR", {
+      hour: "2-digit",
+      minute: "2-digit"
+    });
+    const entry = {
+      dia,
+      pain,
+      date: fmtDate(new Date()),
+      time: t,
+      label: `D${dia} ${t}`
+    };
+    savePainLog([...painLog, entry]);
+  };
+  const sendReport = () => {
+    const now = new Date();
+    let txt = `📊 *Relatório Diário — Dia ${dia}*\n_${surgery}_\n_${fmtDate(now)} ${now.toLocaleTimeString("pt-BR", {
+      hour: "2-digit",
+      minute: "2-digit"
+    })}_\n\n`;
+    txt += `🎯 *Dor:* ${pain}/10\n\n`;
+    if (active.length > 0) {
+      const reds = active.filter(s => s.nivel === "red"),
+        yels = active.filter(s => s.nivel === "yellow"),
+        grns = active.filter(s => s.nivel === "green");
+      if (reds.length) {
+        txt += `🔴 *Atenção:*\n`;
+        reds.forEach(s => txt += `  • ${s.label}\n`);
+        txt += "\n";
+      }
+      if (yels.length) {
+        txt += `🟡 *Monitorar:*\n`;
+        yels.forEach(s => txt += `  • ${s.label}\n`);
+        txt += "\n";
+      }
+      if (grns.length) {
+        txt += `🟢 *Normais:*\n`;
+        grns.forEach(s => txt += `  • ${s.label}\n`);
+        txt += "\n";
+      }
+    }
+    if (obs.trim()) txt += `📝 *Obs:* ${obs.trim()}\n\n`;
+    txt += `_Bem-vinda à sua Cirurgia_`;
+    window.open(`https://wa.me/${WA}?text=${encodeURIComponent(txt)}`, "_blank");
+  };
+  const painColor = pain <= 3 ? C.success : pain <= 6 ? C.yellow : C.danger;
+  return /*#__PURE__*/React.createElement("div", {
+    style: {
+      padding: "16px 16px 90px"
+    }
+  }, /*#__PURE__*/React.createElement("h2", {
+    style: ss.h2
+  }, "Como estou me sentindo"), /*#__PURE__*/React.createElement("p", {
+    style: ss.sub
+  }, "Dia ", dia, " — ", surgery), /*#__PURE__*/React.createElement("div", {
+    style: {
+      ...ss.gold,
+      marginBottom: 14,
+      padding: "10px 14px",
+      display: "flex",
+      alignItems: "center",
+      gap: 8
+    }
+  }, /*#__PURE__*/React.createElement("span", {
+    style: {
+      color: C.brandGold
+    }
+  }, /*#__PURE__*/React.createElement(I.Info, null)), /*#__PURE__*/React.createElement("p", {
+    style: {
+      fontFamily: F.n,
+      fontSize: 11,
+      color: C.richOlive,
+      margin: 0
+    }
+  }, faseLabel, " — os níveis de alerta dos sintomas se adaptam à sua fase de recuperação.")), /*#__PURE__*/React.createElement("div", {
+    style: {
+      ...ss.card,
+      marginBottom: 14
+    }
+  }, /*#__PURE__*/React.createElement("h4", {
+    style: {
+      fontFamily: F.s,
+      fontSize: 15,
+      color: C.deepOlive,
+      margin: "0 0 8px"
+    }
+  }, "Escala de Dor"), /*#__PURE__*/React.createElement("div", {
+    style: {
+      display: "flex",
+      alignItems: "center",
+      gap: 10
+    }
+  }, /*#__PURE__*/React.createElement("span", {
+    style: {
+      fontFamily: F.n,
+      fontSize: 28,
+      fontWeight: 700,
+      color: painColor,
+      minWidth: 36,
+      textAlign: "center"
+    }
+  }, pain), /*#__PURE__*/React.createElement("div", {
+    style: {
+      flex: 1
+    }
+  }, /*#__PURE__*/React.createElement("input", {
+    type: "range",
+    min: "0",
+    max: "10",
+    value: pain,
+    onChange: e => setPain(+e.target.value),
+    style: {
+      width: "100%",
+      accentColor: painColor
+    }
+  }), /*#__PURE__*/React.createElement("div", {
+    style: {
+      display: "flex",
+      justifyContent: "space-between",
+      fontFamily: F.n,
+      fontSize: 9,
+      color: C.warmGold
+    }
+  }, /*#__PURE__*/React.createElement("span", null, "Sem dor"), /*#__PURE__*/React.createElement("span", null, "Moderada"), /*#__PURE__*/React.createElement("span", null, "Intensa")))), /*#__PURE__*/React.createElement("button", {
+    onClick: logPain,
+    style: {
+      ...ss.btn(C.parchment, C.deepOlive),
+      marginTop: 8,
+      width: "100%",
+      border: `1px solid ${C.mutedGold}`,
+      fontSize: 12
+    }
+  }, "Registrar dor de agora"), painLog.length > 0 && /*#__PURE__*/React.createElement("div", {
+    style: {
+      marginTop: 12
+    }
+  }, /*#__PURE__*/React.createElement("p", {
+    style: {
+      fontFamily: F.n,
+      fontSize: 10,
+      color: C.warmGold,
+      textTransform: "uppercase",
+      letterSpacing: 1,
+      margin: "0 0 8px"
+    }
+  }, "Evolução da dor"), (() => {
+    const data = painLog.slice(-10);
+    const W = 320,
+      H = 130,
+      pad = {
+        t: 15,
+        r: 15,
+        b: 40,
+        l: 30
+      };
+    const cw = W - pad.l - pad.r,
+      ch = H - pad.t - pad.b;
+    const xStep = data.length > 1 ? cw / (data.length - 1) : cw;
+    const yScale = v => pad.t + ch - v / 10 * ch;
+    const xScale = i => pad.l + (data.length > 1 ? i * xStep : cw / 2);
+    const points = data.map((e, i) => ({
+      x: xScale(i),
+      y: yScale(e.pain),
+      pain: e.pain,
+      label: e.label || `D${e.dia}`
+    }));
+    const linePath = points.map((p, i) => `${i === 0 ? "M" : "L"}${p.x},${p.y}`).join(" ");
+    return /*#__PURE__*/React.createElement("svg", {
+      viewBox: `0 0 ${W} ${H}`,
+      style: {
+        width: "100%",
+        height: "auto",
+        display: "block"
+      }
+    }, [0, 2, 4, 6, 8, 10].map(v => /*#__PURE__*/React.createElement("g", {
+      key: v
+    }, /*#__PURE__*/React.createElement("line", {
+      x1: pad.l,
+      y1: yScale(v),
+      x2: W - pad.r,
+      y2: yScale(v),
+      stroke: C.sageCream,
+      strokeWidth: "0.5"
+    }), /*#__PURE__*/React.createElement("text", {
+      x: pad.l - 4,
+      y: yScale(v) + 3,
+      textAnchor: "end",
+      fontSize: "8",
+      fill: C.warmGold
+    }, v))), /*#__PURE__*/React.createElement("line", {
+      x1: pad.l,
+      y1: yScale(3),
+      x2: W - pad.r,
+      y2: yScale(3),
+      stroke: C.success,
+      strokeWidth: "0.8",
+      strokeDasharray: "4 3"
+    }), /*#__PURE__*/React.createElement("line", {
+      x1: pad.l,
+      y1: yScale(7),
+      x2: W - pad.r,
+      y2: yScale(7),
+      stroke: C.danger,
+      strokeWidth: "0.8",
+      strokeDasharray: "4 3"
+    }), data.length > 1 && /*#__PURE__*/React.createElement("path", {
+      d: linePath,
+      fill: "none",
+      stroke: C.brandGold,
+      strokeWidth: "2.5",
+      strokeLinecap: "round",
+      strokeLinejoin: "round"
+    }), points.map((p, i) => /*#__PURE__*/React.createElement("g", {
+      key: i
+    }, /*#__PURE__*/React.createElement("circle", {
+      cx: p.x,
+      cy: p.y,
+      r: 6,
+      fill: p.pain <= 3 ? C.success : p.pain <= 6 ? C.yellow : C.danger,
+      stroke: "#fff",
+      strokeWidth: "2"
+    }), /*#__PURE__*/React.createElement("text", {
+      x: p.x,
+      y: H - pad.b + 12,
+      textAnchor: "middle",
+      fontSize: "7",
+      fill: C.warmGold,
+      transform: `rotate(-35,${p.x},${H - pad.b + 12})`
+    }, p.label))));
+  })(), /*#__PURE__*/React.createElement("div", {
+    style: {
+      display: "flex",
+      justifyContent: "center",
+      gap: 12,
+      marginTop: 4
+    }
+  }, /*#__PURE__*/React.createElement("span", {
+    style: {
+      fontFamily: F.n,
+      fontSize: 9,
+      color: C.success
+    }
+  }, "● 0-3 leve"), /*#__PURE__*/React.createElement("span", {
+    style: {
+      fontFamily: F.n,
+      fontSize: 9,
+      color: C.yellow
+    }
+  }, "● 4-6 moderada"), /*#__PURE__*/React.createElement("span", {
+    style: {
+      fontFamily: F.n,
+      fontSize: 9,
+      color: C.danger
+    }
+  }, "● 7-10 intensa")))), /*#__PURE__*/React.createElement("h4", {
+    style: {
+      fontFamily: F.s,
+      fontSize: 15,
+      color: C.deepOlive,
+      margin: "0 0 8px"
+    }
+  }, "Sintomas que estou sentindo"), /*#__PURE__*/React.createElement("div", {
+    style: {
+      display: "grid",
+      gridTemplateColumns: "1fr 1fr",
+      gap: 6,
+      marginBottom: 14
+    }
+  }, SINTOMAS.map(sint => {
+    const on = sel.includes(sint.id);
+    const nc = NV[sint.nivel];
+    return /*#__PURE__*/React.createElement("button", {
+      key: sint.id,
+      onClick: () => toggle(sint.id),
+      style: {
+        padding: "10px 8px",
+        borderRadius: 10,
+        cursor: "pointer",
+        background: on ? nc.bg : C.white,
+        border: `2px solid ${on ? nc.bd : C.sageCream}`,
+        display: "flex",
+        alignItems: "center",
+        gap: 6,
+        textAlign: "left"
+      }
+    }, /*#__PURE__*/React.createElement("span", {
+      style: {
+        fontSize: 18,
+        flexShrink: 0
+      }
+    }, sint.icon), /*#__PURE__*/React.createElement("span", {
+      style: {
+        fontFamily: F.n,
+        fontSize: 11,
+        color: on ? nc.c : C.richOlive,
+        fontWeight: on ? 600 : 400,
+        lineHeight: 1.2
+      }
+    }, sint.label));
+  })), active.length > 0 && /*#__PURE__*/React.createElement("div", {
+    style: {
+      marginBottom: 14
+    }
+  }, hasRed && /*#__PURE__*/React.createElement("div", {
+    style: {
+      background: NV.red.bg,
+      borderRadius: 10,
+      padding: "12px",
+      marginBottom: 8,
+      border: `1px solid ${NV.red.bd}`,
+      display: "flex",
+      alignItems: "center",
+      gap: 8
+    }
+  }, /*#__PURE__*/React.createElement("span", {
+    style: {
+      fontSize: 22
+    }
+  }, "🚨"), /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement("p", {
+    style: {
+      fontFamily: F.n,
+      fontSize: 13,
+      fontWeight: 700,
+      color: NV.red.c,
+      margin: 0
+    }
+  }, "Contate o Dr. Francisco"), /*#__PURE__*/React.createElement("p", {
+    style: {
+      fontFamily: F.n,
+      fontSize: 11,
+      color: C.deepOlive,
+      margin: 0
+    }
+  }, "Sintomas que precisam de avaliação."))), active.map(sint => {
+    const nc = NV[sint.nivel];
+    return /*#__PURE__*/React.createElement("div", {
+      key: sint.id,
+      style: {
+        background: nc.bg,
+        borderRadius: 8,
+        padding: "10px 12px",
+        marginBottom: 6,
+        border: `1px solid ${nc.bd}`
+      }
+    }, /*#__PURE__*/React.createElement("div", {
+      style: {
+        display: "flex",
+        alignItems: "center",
+        gap: 6
+      }
+    }, /*#__PURE__*/React.createElement("span", null, nc.e), /*#__PURE__*/React.createElement("span", {
+      style: {
+        fontFamily: F.n,
+        fontSize: 12,
+        fontWeight: 600,
+        color: nc.c
+      }
+    }, sint.label), /*#__PURE__*/React.createElement("span", {
+      style: {
+        fontFamily: F.n,
+        fontSize: 9,
+        color: nc.c,
+        marginLeft: "auto",
+        textTransform: "uppercase"
+      }
+    }, nc.l)), /*#__PURE__*/React.createElement("p", {
+      style: {
+        fontFamily: F.n,
+        fontSize: 11,
+        color: C.deepOlive,
+        margin: "4px 0 0",
+        paddingLeft: 22
+      }
+    }, sint.msg));
+  })), /*#__PURE__*/React.createElement("textarea", {
+    placeholder: "Observação adicional (opcional)",
+    value: obs,
+    onChange: e => setObs(e.target.value),
+    rows: 2,
+    style: {
+      width: "100%",
+      padding: "10px 12px",
+      borderRadius: 10,
+      border: `1px solid ${C.mutedGold}`,
+      background: C.ivory,
+      fontFamily: F.n,
+      fontSize: 12,
+      color: C.deepOlive,
+      outline: "none",
+      resize: "none",
+      boxSizing: "border-box"
+    }
+  }), /*#__PURE__*/React.createElement("button", {
+    onClick: sendReport,
+    style: {
+      ...ss.btn("#25D366", "#fff"),
+      width: "100%",
+      marginTop: 8
+    }
+  }, /*#__PURE__*/React.createElement(I.Whats, null), " Enviar relatório ao Dr. Francisco"));
+}
+
+// ========== DRENOS TAB ==========
+function DrenosTab({
+  surgery
+}) {
+  const d = POS_OP[surgery] || POS_OP["Abdominoplastia"];
+  const [rows, setRows] = useState(emptyDrains);
+  const [loaded, setLoaded] = useState(false);
+  useEffect(() => {
+    store.get("fmb-drenos").then(d => {
+      if (d) setRows(d);
+      setLoaded(true);
+    });
+  }, []);
+  useEffect(() => {
+    if (loaded) store.set("fmb-drenos", rows);
+  }, [rows, loaded]);
+  const upd = (id, f, v) => setRows(p => p.map(r => r.id === id ? {
+    ...r,
+    [f]: v
+  } : r));
+  const add = () => setRows(p => [...p, {
+    id: p.length,
+    data: "",
+    dir: "",
+    esq: ""
+  }]);
+  const totD = rows.reduce((a, r) => a + (parseFloat(r.dir) || 0), 0);
+  const totE = rows.reduce((a, r) => a + (parseFloat(r.esq) || 0), 0);
+  const has = rows.some(r => r.dir || r.esq);
+  const buildTxt = () => {
+    const filled = rows.filter(r => r.data || r.dir || r.esq);
+    if (!filled.length) return null;
+    let t = `📋 *Controle de Drenos*\n_${surgery}_\n\nData | Dir. | Esq.\n`;
+    t += filled.map(r => `${r.data || "—"} | ${r.dir || "0"} | ${r.esq || "0"}`).join("\n");
+    t += `\n\n*Total Dir:* ${totD}ml | *Total Esq:* ${totE}ml\n\n_Dr. Francisco M. de Bittencourt_`;
+    return t;
+  };
+  return /*#__PURE__*/React.createElement("div", {
+    style: {
+      padding: "16px 16px 90px"
+    }
+  }, /*#__PURE__*/React.createElement("h2", {
+    style: ss.h2
+  }, "Controle de Drenos"), /*#__PURE__*/React.createElement("p", {
+    style: ss.sub
+  }, surgery), !d.usaDreno && /*#__PURE__*/React.createElement("div", {
+    style: {
+      ...ss.gold,
+      display: "flex",
+      gap: 8
+    }
+  }, /*#__PURE__*/React.createElement("span", {
+    style: {
+      color: C.warmGold
+    }
+  }, /*#__PURE__*/React.createElement(I.Info, null)), /*#__PURE__*/React.createElement("p", {
+    style: {
+      fontFamily: F.n,
+      fontSize: 11,
+      color: C.richOlive,
+      margin: 0
+    }
+  }, "Este procedimento normalmente não usa drenos. Se o Dr. Francisco colocou, registre aqui.")), has && /*#__PURE__*/React.createElement("div", {
+    style: {
+      display: "flex",
+      gap: 8,
+      marginBottom: 12
+    }
+  }, [["Direito", totD], ["Esquerdo", totE]].map(([l, v]) => /*#__PURE__*/React.createElement("div", {
+    key: l,
+    style: {
+      flex: 1,
+      ...ss.gold,
+      textAlign: "center",
+      marginBottom: 0
+    }
+  }, /*#__PURE__*/React.createElement("p", {
+    style: {
+      fontFamily: F.n,
+      fontSize: 10,
+      color: C.warmGold,
+      textTransform: "uppercase",
+      letterSpacing: 1,
+      margin: 0
+    }
+  }, "Total ", l), /*#__PURE__*/React.createElement("p", {
+    style: {
+      fontFamily: F.n,
+      fontSize: 20,
+      color: C.deepOlive,
+      margin: 0,
+      fontWeight: 700
+    }
+  }, v, /*#__PURE__*/React.createElement("span", {
+    style: {
+      fontSize: 12,
+      fontWeight: 400
+    }
+  }, "ml"))))), /*#__PURE__*/React.createElement("div", {
+    style: {
+      borderRadius: 12,
+      overflow: "hidden",
+      border: `1px solid ${C.mutedGold}`
+    }
+  }, /*#__PURE__*/React.createElement("div", {
+    style: {
+      display: "grid",
+      gridTemplateColumns: "1fr 1fr 1fr",
+      background: C.brandGold
+    }
+  }, ["Data", "Dir.(ml)", "Esq.(ml)"].map(h => /*#__PURE__*/React.createElement("div", {
+    key: h,
+    style: {
+      padding: "10px 6px",
+      fontFamily: F.n,
+      fontSize: 10,
+      color: C.ivory,
+      fontWeight: 600,
+      textAlign: "center"
+    }
+  }, h))), rows.map((r, i) => /*#__PURE__*/React.createElement("div", {
+    key: r.id,
+    style: {
+      display: "grid",
+      gridTemplateColumns: "1fr 1fr 1fr",
+      background: i % 2 === 0 ? C.white : C.ivory,
+      borderTop: `1px solid ${C.sageCream}`
+    }
+  }, /*#__PURE__*/React.createElement("input", {
+    type: "text",
+    placeholder: "DD/MM",
+    value: r.data,
+    onChange: e => upd(r.id, "data", e.target.value),
+    style: {
+      padding: "10px 4px",
+      border: "none",
+      background: "transparent",
+      textAlign: "center",
+      fontFamily: F.n,
+      fontSize: 12,
+      color: C.deepOlive,
+      outline: "none",
+      width: "100%",
+      boxSizing: "border-box"
+    }
+  }), /*#__PURE__*/React.createElement("input", {
+    type: "number",
+    placeholder: "0",
+    value: r.dir,
+    onChange: e => upd(r.id, "dir", e.target.value),
+    style: {
+      padding: "10px 4px",
+      border: "none",
+      borderLeft: `1px solid ${C.sageCream}`,
+      background: "transparent",
+      textAlign: "center",
+      fontFamily: F.n,
+      fontSize: 12,
+      color: C.deepOlive,
+      outline: "none",
+      width: "100%",
+      boxSizing: "border-box"
+    }
+  }), /*#__PURE__*/React.createElement("input", {
+    type: "number",
+    placeholder: "0",
+    value: r.esq,
+    onChange: e => upd(r.id, "esq", e.target.value),
+    style: {
+      padding: "10px 4px",
+      border: "none",
+      borderLeft: `1px solid ${C.sageCream}`,
+      background: "transparent",
+      textAlign: "center",
+      fontFamily: F.n,
+      fontSize: 12,
+      color: C.deepOlive,
+      outline: "none",
+      width: "100%",
+      boxSizing: "border-box"
+    }
+  })))), /*#__PURE__*/React.createElement("button", {
+    onClick: add,
+    style: {
+      marginTop: 8,
+      width: "100%",
+      padding: 10,
+      background: C.parchment,
+      border: `1px dashed ${C.mutedGold}`,
+      borderRadius: 8,
+      cursor: "pointer",
+      fontFamily: F.n,
+      fontSize: 12,
+      color: C.warmGold,
+      display: "flex",
+      alignItems: "center",
+      justifyContent: "center",
+      gap: 4
+    }
+  }, /*#__PURE__*/React.createElement(I.Plus, null), " Adicionar linha"), /*#__PURE__*/React.createElement("div", {
+    style: {
+      display: "flex",
+      gap: 8,
+      marginTop: 8
+    }
+  }, /*#__PURE__*/React.createElement("button", {
+    onClick: () => {
+      const t = buildTxt();
+      if (!t) {
+        alert("Preencha pelo menos uma linha.");
+        return;
+      }
+      window.open(`https://wa.me/?text=${encodeURIComponent(t)}`, "_blank");
+    },
+    style: {
+      ...ss.btn(C.brandGold, C.ivory),
+      flex: 1
+    }
+  }, /*#__PURE__*/React.createElement(I.Share, null), " Compartilhar"), /*#__PURE__*/React.createElement("button", {
+    onClick: () => {
+      const t = buildTxt();
+      if (!t) {
+        alert("Preencha pelo menos uma linha.");
+        return;
+      }
+      window.open(`https://wa.me/${WA}?text=${encodeURIComponent(t)}`, "_blank");
+    },
+    style: {
+      ...ss.btn("#25D366", "#fff"),
+      flex: 1
+    }
+  }, /*#__PURE__*/React.createElement(I.Whats, null), " Enviar ao médico")));
+}
+
+// ========== COMUNIDADE TAB ==========
+function ComunidadeTab() {
+  const [msg, setMsg] = useState("");
+  return /*#__PURE__*/React.createElement("div", {
+    style: {
+      padding: "16px 16px 90px"
+    }
+  }, /*#__PURE__*/React.createElement("h2", {
+    style: ss.h2
+  }, "Comunidade"), /*#__PURE__*/React.createElement("p", {
+    style: ss.sub
+  }, "Converse com quem passou pelo mesmo procedimento"), COMMUNITY.map((p, i) => /*#__PURE__*/React.createElement("div", {
+    key: i,
+    style: ss.card
+  }, /*#__PURE__*/React.createElement("div", {
+    style: {
+      display: "flex",
+      justifyContent: "space-between",
+      marginBottom: 6
+    }
+  }, /*#__PURE__*/React.createElement("span", {
+    style: {
+      fontFamily: F.n,
+      fontSize: 13,
+      fontWeight: 600,
+      color: C.deepOlive
+    }
+  }, p.name), /*#__PURE__*/React.createElement("span", {
+    style: {
+      fontFamily: F.n,
+      fontSize: 11,
+      color: C.warmGold
+    }
+  }, p.time)), /*#__PURE__*/React.createElement("span", {
+    style: {
+      display: "inline-block",
+      fontFamily: F.n,
+      fontSize: 10,
+      color: C.brandGold,
+      background: C.parchment,
+      padding: "2px 8px",
+      borderRadius: 16,
+      border: `1px solid ${C.mutedGold}`,
+      marginBottom: 6
+    }
+  }, p.surg), /*#__PURE__*/React.createElement("p", {
+    style: {
+      ...ss.body,
+      fontSize: 12,
+      margin: "6px 0 8px"
+    }
+  }, p.text), /*#__PURE__*/React.createElement("span", {
+    style: {
+      fontFamily: F.n,
+      fontSize: 11,
+      color: C.warmGold
+    }
+  }, p.replies, " respostas"))), /*#__PURE__*/React.createElement("div", {
+    style: {
+      display: "flex",
+      gap: 6,
+      marginTop: 8
+    }
+  }, /*#__PURE__*/React.createElement("input", {
+    type: "text",
+    placeholder: "Compartilhe...",
+    value: msg,
+    onChange: e => setMsg(e.target.value),
+    style: {
+      flex: 1,
+      padding: "10px 14px",
+      borderRadius: 20,
+      border: `1px solid ${C.mutedGold}`,
+      background: C.white,
+      fontFamily: F.n,
+      fontSize: 13,
+      color: C.deepOlive,
+      outline: "none"
+    }
+  }), /*#__PURE__*/React.createElement("button", {
+    style: {
+      ...ss.btn(C.brandGold, C.ivory),
+      borderRadius: 20,
+      padding: "10px 16px"
+    }
+  }, "Enviar")));
+}
+
+// ========== SOS TAB ==========
+function SOSTab({
+  surgery,
+  surgDate
+}) {
+  const dia = daysBetween(surgDate, new Date()) + 1;
+  const [msgText, setMsgText] = useState("");
+  return /*#__PURE__*/React.createElement("div", {
+    style: {
+      padding: "16px 16px 90px",
+      display: "flex",
+      flexDirection: "column",
+      alignItems: "center"
+    }
+  }, /*#__PURE__*/React.createElement("h2", {
+    style: {
+      ...ss.h2,
+      fontSize: 20,
+      marginTop: 12
+    }
+  }, "Fale com o Dr. Francisco"), /*#__PURE__*/React.createElement("p", {
+    style: ss.sub
+  }, "Envie sua dúvida pelo WhatsApp"), /*#__PURE__*/React.createElement("div", {
+    style: {
+      ...ss.card,
+      width: "100%",
+      maxWidth: 340
+    }
+  }, /*#__PURE__*/React.createElement("textarea", {
+    placeholder: "Descreva sua dúvida ou sintoma...",
+    value: msgText,
+    onChange: e => setMsgText(e.target.value),
+    rows: 3,
+    style: {
+      width: "100%",
+      padding: "10px 12px",
+      borderRadius: 10,
+      border: `1px solid ${C.mutedGold}`,
+      background: C.ivory,
+      fontFamily: F.n,
+      fontSize: 13,
+      color: C.deepOlive,
+      outline: "none",
+      resize: "none",
+      boxSizing: "border-box"
+    }
+  }), /*#__PURE__*/React.createElement("button", {
+    onClick: () => {
+      const m = msgText.trim() ? `📋 *${surgery} — Dia ${dia}*\n\n${msgText.trim()}\n\n_Bem-vinda à sua Cirurgia_` : `📋 *${surgery} — Dia ${dia}*\n\nOlá Dr. Francisco, preciso de orientação.\n\n_Bem-vinda à sua Cirurgia_`;
+      window.open(`https://wa.me/${WA}?text=${encodeURIComponent(m)}`, "_blank");
+      setMsgText("");
+    },
+    style: {
+      ...ss.btn(C.brandGold, C.ivory),
+      width: "100%",
+      marginTop: 10
+    }
+  }, /*#__PURE__*/React.createElement(I.Whats, null), " Enviar pelo WhatsApp")), /*#__PURE__*/React.createElement("div", {
+    style: {
+      width: "100%",
+      maxWidth: 340,
+      display: "flex",
+      alignItems: "center",
+      gap: 10,
+      margin: "16px 0"
+    }
+  }, /*#__PURE__*/React.createElement("div", {
+    style: {
+      flex: 1,
+      height: 1,
+      background: C.mutedGold
+    }
+  }), /*#__PURE__*/React.createElement("span", {
+    style: {
+      fontFamily: F.n,
+      fontSize: 10,
+      color: C.warmGold,
+      textTransform: "uppercase",
+      letterSpacing: 2
+    }
+  }, "Emergência"), /*#__PURE__*/React.createElement("div", {
+    style: {
+      flex: 1,
+      height: 1,
+      background: C.mutedGold
+    }
+  })), /*#__PURE__*/React.createElement("div", {
+    style: {
+      display: "flex",
+      gap: 12,
+      width: "100%",
+      maxWidth: 340
+    }
+  }, /*#__PURE__*/React.createElement("button", {
+    onClick: () => {
+      const m = `🚨 *URGENTE — ${surgery} — Dia ${dia}*\n\nPreciso de atendimento urgente.\n\n_Bem-vinda à sua Cirurgia_`;
+      window.open(`https://wa.me/${WA}?text=${encodeURIComponent(m)}`, "_blank");
+    },
+    style: {
+      flex: 1,
+      padding: "18px 10px",
+      borderRadius: 14,
+      background: `linear-gradient(135deg, ${C.danger}, #E74C3C)`,
+      border: "none",
+      cursor: "pointer",
+      display: "flex",
+      flexDirection: "column",
+      alignItems: "center",
+      gap: 6,
+      boxShadow: "0 4px 12px rgba(192,57,43,0.2)"
+    }
+  }, /*#__PURE__*/React.createElement(I.Whats, null), /*#__PURE__*/React.createElement("span", {
+    style: {
+      fontFamily: F.n,
+      fontSize: 11,
+      color: "#fff",
+      fontWeight: 700
+    }
+  }, "WhatsApp Urgente")), /*#__PURE__*/React.createElement("a", {
+    href: `tel:+${WA}`,
+    style: {
+      flex: 1,
+      padding: "18px 10px",
+      borderRadius: 14,
+      background: `linear-gradient(135deg, ${C.danger}, #E74C3C)`,
+      border: "none",
+      cursor: "pointer",
+      display: "flex",
+      flexDirection: "column",
+      alignItems: "center",
+      gap: 6,
+      textDecoration: "none",
+      boxShadow: "0 4px 12px rgba(192,57,43,0.2)"
+    }
+  }, /*#__PURE__*/React.createElement("span", {
+    style: {
+      color: "#fff"
+    }
+  }, /*#__PURE__*/React.createElement(I.Phone, null)), /*#__PURE__*/React.createElement("span", {
+    style: {
+      fontFamily: F.n,
+      fontSize: 11,
+      color: "#fff",
+      fontWeight: 700
+    }
+  }, "Ligar Agora"))), /*#__PURE__*/React.createElement("div", {
+    style: {
+      ...ss.gold,
+      width: "100%",
+      maxWidth: 340,
+      textAlign: "center",
+      marginTop: 16
+    }
+  }, /*#__PURE__*/React.createElement("p", {
+    style: {
+      fontFamily: F.n,
+      fontSize: 10,
+      color: C.warmGold,
+      textTransform: "uppercase",
+      letterSpacing: 1,
+      margin: "0 0 4px"
+    }
+  }, "Telefone / WhatsApp"), /*#__PURE__*/React.createElement("p", {
+    style: {
+      fontFamily: F.n,
+      fontSize: 18,
+      color: C.deepOlive,
+      margin: 0,
+      fontWeight: 600
+    }
+  }, "(54) 99922-5885")), /*#__PURE__*/React.createElement("div", {
+    style: {
+      ...ss.card,
+      width: "100%",
+      maxWidth: 340,
+      textAlign: "center",
+      marginTop: 8
+    }
+  }, /*#__PURE__*/React.createElement("p", {
+    style: {
+      fontFamily: F.n,
+      fontSize: 11,
+      color: C.richOlive,
+      margin: 0
+    }
+  }, "Emergência grave → ", /*#__PURE__*/React.createElement("strong", null, "192 (SAMU)"))));
+}
+
+// ========== MAIN APP ==========
+function App() {
+  const [surgery, setSurgery] = useState(null);
+  const [surgDate, setSurgDate] = useState(null);
+  const [tab, setTab] = useState("home");
+  const [ready, setReady] = useState(false);
+  const [showConfirm, setShowConfirm] = useState(false);
+
+  // Load persisted session
+  useEffect(() => {
+    store.get("fmb-session").then(d => {
+      if (d && d.surgery && d.surgDate) {
+        setSurgery(d.surgery);
+        setSurgDate(new Date(d.surgDate));
+      }
+      setReady(true);
+    });
+  }, []);
+  const startSession = (s, d) => {
+    setSurgery(s);
+    setSurgDate(d);
+    setTab("home");
+    store.set("fmb-session", {
+      surgery: s,
+      surgDate: d.toISOString()
+    });
+  };
+  const clearSession = () => {
+    setSurgery(null);
+    setSurgDate(null);
+    store.set("fmb-session", null);
+    store.set("fmb-drenos", null);
+    store.set("fmb-painlog", null);
+  };
+  if (!ready) return /*#__PURE__*/React.createElement("div", {
+    style: {
+      minHeight: "100vh",
+      background: C.ivory,
+      display: "flex",
+      alignItems: "center",
+      justifyContent: "center"
+    }
+  }, /*#__PURE__*/React.createElement("p", {
+    style: {
+      fontFamily: F.n,
+      color: C.warmGold
+    }
+  }, "Carregando..."));
+  if (!surgery) return /*#__PURE__*/React.createElement(Welcome, {
+    onStart: startSession
+  });
+  const tabs = [{
+    id: "home",
+    label: "Início",
+    icon: I.Home
+  }, {
+    id: "cuidados",
+    label: "Cuidados",
+    icon: I.Heart
+  }, {
+    id: "sintomas",
+    label: "Sintomas",
+    icon: I.Thermo
+  }, {
+    id: "drenos",
+    label: "Drenos",
+    icon: I.Clip
+  }, {
+    id: "sos",
+    label: "SOS",
+    icon: I.Phone
+  }];
+  return /*#__PURE__*/React.createElement("div", {
+    style: {
+      minHeight: "100vh",
+      background: C.ivory,
+      maxWidth: 480,
+      margin: "0 auto",
+      position: "relative"
+    }
+  }, /*#__PURE__*/React.createElement("div", {
+    style: {
+      background: C.ivory,
+      padding: "12px 16px",
+      display: "flex",
+      alignItems: "center",
+      justifyContent: "space-between",
+      borderBottom: `1px solid ${C.sageCream}`,
+      position: "sticky",
+      top: 0,
+      zIndex: 10
+    }
+  }, /*#__PURE__*/React.createElement("button", {
+    onClick: () => setShowConfirm(true),
+    style: {
+      background: "none",
+      border: "none",
+      cursor: "pointer",
+      color: C.brandGold,
+      display: "flex",
+      alignItems: "center",
+      gap: 3,
+      fontFamily: F.n,
+      fontSize: 11
+    }
+  }, /*#__PURE__*/React.createElement(I.Back, null), " Trocar cirurgia"), /*#__PURE__*/React.createElement("span", {
+    style: {
+      fontFamily: F.s,
+      fontSize: 15,
+      color: C.deepOlive,
+      fontWeight: 600
+    }
+  }, "Bem-vinda à sua Cirurgia"), /*#__PURE__*/React.createElement("div", {
+    style: {
+      width: 50
+    }
+  })), /*#__PURE__*/React.createElement("div", null, tab === "home" && /*#__PURE__*/React.createElement(HomeTab, {
+    surgery: surgery,
+    surgDate: surgDate,
+    onSOS: () => setTab("sos")
+  }), tab === "cuidados" && /*#__PURE__*/React.createElement(CuidadosTab, {
+    surgery: surgery
+  }), tab === "sintomas" && /*#__PURE__*/React.createElement(SintomasTab, {
+    surgery: surgery,
+    surgDate: surgDate
+  }), tab === "drenos" && /*#__PURE__*/React.createElement(DrenosTab, {
+    surgery: surgery
+  }), tab === "sos" && /*#__PURE__*/React.createElement(SOSTab, {
+    surgery: surgery,
+    surgDate: surgDate
+  })), /*#__PURE__*/React.createElement("div", {
+    style: {
+      position: "fixed",
+      bottom: 0,
+      left: "50%",
+      transform: "translateX(-50%)",
+      width: "100%",
+      maxWidth: 480,
+      background: C.ivory,
+      borderTop: `1px solid ${C.sageCream}`,
+      display: "flex",
+      padding: "6px 0 env(safe-area-inset-bottom, 10px)",
+      zIndex: 10
+    }
+  }, tabs.map(t => {
+    const act = tab === t.id;
+    const sos = t.id === "sos";
+    return /*#__PURE__*/React.createElement("button", {
+      key: t.id,
+      onClick: () => setTab(t.id),
+      style: {
+        flex: 1,
+        display: "flex",
+        flexDirection: "column",
+        alignItems: "center",
+        gap: 2,
+        background: "none",
+        border: "none",
+        cursor: "pointer",
+        padding: "4px 0",
+        color: sos ? C.danger : act ? C.brandGold : C.mutedGold
+      }
+    }, /*#__PURE__*/React.createElement(t.icon, null), /*#__PURE__*/React.createElement("span", {
+      style: {
+        fontFamily: F.n,
+        fontSize: 10,
+        fontWeight: act ? 700 : 500
+      }
+    }, t.label));
+  })), showConfirm && /*#__PURE__*/React.createElement("div", {
+    style: {
+      position: "fixed",
+      top: 0, left: 0, right: 0, bottom: 0,
+      background: "rgba(0,0,0,0.5)",
+      zIndex: 100,
+      display: "flex",
+      alignItems: "center",
+      justifyContent: "center",
+      padding: 24
+    }
+  }, /*#__PURE__*/React.createElement("div", {
+    style: {
+      background: C.ivory,
+      borderRadius: 16,
+      padding: "24px 20px",
+      maxWidth: 320,
+      width: "100%",
+      textAlign: "center"
+    }
+  }, /*#__PURE__*/React.createElement("h3", {
+    style: {
+      fontFamily: F.s,
+      fontSize: 18,
+      color: C.deepOlive,
+      margin: "0 0 10px"
+    }
+  }, "Trocar de cirurgia?"), /*#__PURE__*/React.createElement("p", {
+    style: {
+      fontFamily: F.n,
+      fontSize: 13,
+      color: C.richOlive,
+      lineHeight: 1.5,
+      margin: "0 0 20px"
+    }
+  }, "Seus registros de dreno e escala de dor serão perdidos. Deseja continuar?"), /*#__PURE__*/React.createElement("div", {
+    style: {
+      display: "flex",
+      gap: 10
+    }
+  }, /*#__PURE__*/React.createElement("button", {
+    onClick: () => setShowConfirm(false),
+    style: {
+      ...ss.btn(C.parchment, C.deepOlive),
+      flex: 1,
+      border: `1px solid ${C.mutedGold}`
+    }
+  }, "Cancelar"), /*#__PURE__*/React.createElement("button", {
+    onClick: () => {
+      setShowConfirm(false);
+      clearSession();
+    },
+    style: {
+      ...ss.btn(C.danger, "#fff"),
+      flex: 1
+    }
+  }, "Sim, trocar")))));
+}
+const root = ReactDOM.createRoot(document.getElementById('root'));
+root.render(React.createElement(App));</script></body></html>
